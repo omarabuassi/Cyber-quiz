@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الأمن السيبراني | Cyber Challenge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --card-bg: rgba(13, 22, 39, 0.9);
+      --neon-cyan: #00f3ff;
+      --neon-green: #00ff88;
+      --neon-red: #ff3366;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(0, 255, 136, 0.08), transparent 25%),
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .terminal-header {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--neon-green);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+      padding-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      background: rgba(7, 11, 20, 0.8);
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.7);
+    }
+
+    .hidden { display: none; }
+
+    /* Quiz Section */
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--neon-green);
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option-btn:hover {
+      background: rgba(0, 243, 255, 0.15);
+      border-color: var(--neon-cyan);
+    }
+
+    .option-btn.correct {
+      background: rgba(0, 255, 136, 0.2);
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+    }
+
+    .option-btn.wrong {
+      background: rgba(255, 51, 102, 0.2);
+      border-color: var(--neon-red);
+      color: var(--neon-red);
+    }
+
+    /* Leaderboard */
+    .score-banner {
+      text-align: center;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid var(--neon-green);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .leaderboard-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .leader-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .leader-item.rank-1 {
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.12);
+    }
+    .leader-item.rank-2 {
+      border-color: #c0c0c0;
+      background: rgba(192, 192, 192, 0.1);
+    }
+    .leader-item.rank-3 {
+      border-color: #cd7f32;
+      background: rgba(205, 127, 50, 0.1);
+    }
+
+    .badge {
+      font-weight: 900;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="terminal-header">
+      <span>ROOT@CYBER-QUIZ:~#</span>
+      <span id="status-text">SECURE_CONN</span>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div id="start-screen">
+      <h1>تحدي الأمن السيبراني 🛡️</h1>
+      <p class="subtitle">أدخل اسمك لاختبار وعيك السيبراني والمنافسة على المراكز الثلاثة الأولى</p>
+      <input type="text" id="player-name" placeholder="اكتب اسمك أو لقبك هنا..." maxlength="20" />
+      <button class="btn" onclick="startGame()">بدء الاختبار ⚡</button>
+    </div>
+
+    <!-- شاشة الأسئلة -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+      <div class="question-text" id="question-text"></div>
+      <div id="options-container"></div>
+    </div>
+
+    <!-- شاشة النتائج وأعلى 3 -->
+    <div id="result-screen" class="hidden">
+      <h1>انتهى التحدي! 🎯</h1>
+      <div class="score-banner">
+        <div id="player-result-text" style="font-size: 1.1rem; font-weight: 700;"></div>
+      </div>
+      <div class="leaderboard-title">🏆 أعلى 3 متصدرين (مباشر)</div>
+      <div id="leaderboard-list">
+        <p style="text-align:center; color: var(--text-muted);">جاري تحميل النتائج...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    // ⚠️ استبدل هذه البيانات ببيانات مشروعك من Firebase
+    const firebaseConfig = {
+     apiKey: "AIzaSyClymbNG-L_nuw94fmCjKs-x6ZWDfb9XaU",
+  authDomain: "cyber-quiz-449c4.firebaseapp.com",
+  databaseURL: "https://cyber-quiz-449c4-default-rtdb.firebaseio.com",
+  projectId: "cyber-quiz-449c4",
+  storageBucket: "cyber-quiz-449c4.firebasestorage.app",
+  messagingSenderId: "648264803150",
+  appId: "1:648264803150:web:28c5abd1ff480abe78341f",
+  measurementId: "G-1WDT8NYDMC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const scoresRef = ref(db, 'cyber_scores');
+
+    // 📝 عدّل الأسئلة والخيارات من هنا (answer هو رقم الخيار الصحيح بدءاً من 0)
+    const questions = [
+      {
+        q: "ما هو الهجوم الذي يعتمد على خداع الضحية عبر رسائل مزيفة لسرقة بياناته؟",
+        options: ["التصيد الاحتيالي (Phishing)", "هجوم حجب الخدمة (DDoS)", "حقن قواعد البيانات (SQLi)", "تشفير البيانات (Encryption)"],
+        answer: 0
+      },
+      {
+        q: "أي من الممارسات التالية توفر طبقة حماية إضافية بجانب كلمة المرور؟",
+        options: ["استخدام نفس كلمة المرور لكل الحسابات", "المصادقة الثنائية (2FA)", "إغلاق جدار الحماية (Firewall)", "مشاركة الرابط عبر شبكة عامة"],
+        answer: 1
+      },
+      {
+        q: "ما الهدف الأساسي من هجوم الفدية (Ransomware)؟",
+        options: ["تسريع أداء الجهاز", "تشفير ملفات الضحية وطلب مال لفكها", "حذف سجل المتصفح فقط", "تحديث نظام التشغيل تلقائياً"],
+        answer: 1
+      },
+      {
+        q: "ما المقصود بمبدأ السرية (Confidentiality) في مثلث CIA؟",
+        options: ["ضمان عمل النظام 24 ساعة", "منع الوصول غير المصرح به للمعلومات", "تعديل البيانات بحرية", "نشر البيانات للعامة"],
+        answer: 1
+      }
+    ];
+
+    let playerName = "";
+    let currentQ = 0;
+    let score = 0;
+    let startTime = 0;
+    let locked = false;
+
+    window.startGame = function() {
+      const input = document.getElementById('player-name').value.trim();
+      if (!input) {
+        alert("الرجاء إدخال اسمك أولاً!");
+        return;
+      }
+      playerName = input;
+      startTime = Date.now();
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      loadQuestion();
+    };
+
+    function loadQuestion() {
+      locked = false;
+      const qObj = questions[currentQ];
+      document.getElementById('question-text').innerText = `${currentQ + 1}. ${qObj.q}`;
+      document.getElementById('progress').style.width = `${((currentQ) / questions.length) * 100}%`;
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = "";
+
+      qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(idx, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx, btnElement) {
+      if (locked) return;
+      locked = true;
+
+      const correctIdx = questions[currentQ].answer;
+      const allBtns = document.querySelectorAll('.option-btn');
+
+      if (selectedIdx === correctIdx) {
+        btnElement.classList.add('correct');
+        score += 100;
+      } else {
+        btnElement.classList.add('wrong');
+        allBtns[correctIdx].classList.add('correct');
+      }
+
+      setTimeout(() => {
+        currentQ++;
+        if (currentQ < questions.length) {
+          loadQuestion();
+        } else {
+          finishGame();
+        }
+      }, 900);
+    }
+
+    function finishGame() {
+      const timeTaken = Math.round((Date.now() - startTime) / 1000);
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      document.getElementById('player-result-text').innerText =
+        `العميل ${playerName}: نتيجتك ${score} نقطة (في ${timeTaken} ثانية)`;
+
+      // حفظ النتيجة في Firebase
+      push(scoresRef, {
+        name: playerName,
+        score: score,
+        time: timeTaken
+      });
+
+      // جلب وتحديث أعلى 3 مباشرة
+      onValue(scoresRef, (snapshot) => {
+        const data = snapshot.val();
+        const listEl = document.getElementById('leaderboard-list');
+        if (!data) {
+          listEl.innerHTML = "<p style='text-align:center;'>لا توجد نتائج بعد</p>";
+          return;
+        }
+
+        const players = Object.values(data);
+        // ترتيب حسب النقاط الأعلى، وعند التعادل حسب الوقت الأقل
+        players.sort((a, b) => (b.score - a.score) || (a.time - b.time));
+        const top3 = players.slice(0, 3);
+
+        const medals = ["🥇", "🥈", "🥉"];
+        listEl.innerHTML = top3.map((p, i) => `
+          <div class="leader-item rank-${i + 1}">
+            <div><span class="badge">${medals[i]}</span> <strong>${escapeHtml(p.name)}</strong></div>
+            <div style="font-family: 'Share Tech Mono', monospace; color: var(--neon-green);">
+              ${p.score} PTS <span style="font-size:0.8rem; color:var(--text-muted);">(${p.time}s)</span>
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
