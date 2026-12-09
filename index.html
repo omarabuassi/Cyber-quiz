@@ -77,7 +77,6 @@
       margin-bottom: 16px;
     }
 
-    /* تصميم الشخصية - Avatar Builder */
     .avatar-builder {
       display: flex;
       flex-direction: column;
@@ -442,7 +441,6 @@
       <h1>تحدي الأمن السيبراني 🛡️</h1>
       <p class="subtitle">صمم شخصيتك وأدخل اسمك للمنافسة</p>
 
-      <!-- أداة تخصيص الشخصية -->
       <div class="avatar-builder">
         <div id="avatar-preview" class="avatar-preview"></div>
         
@@ -467,17 +465,34 @@
           <button type="button" class="color-dot" style="background:#38bdf8" onclick="setAvatar('hairColor', '#38bdf8')"></button>
           <button type="button" class="color-dot" style="background:#ec4899" onclick="setAvatar('hairColor', '#ec4899')"></button>
         </div>
+
+        <!-- لون البشرة -->
+        <div class="avatar-controls">
+          <span style="font-size:0.75rem; color:var(--text-muted); width:100%; text-align:center;">لون البشرة:</span>
+          <button type="button" class="color-dot" style="background:#fcd34d" onclick="setAvatar('skinColor', '#fcd34d')"></button>
+          <button type="button" class="color-dot" style="background:#f59e0b" onclick="setAvatar('skinColor', '#f59e0b')"></button>
+          <button type="button" class="color-dot" style="background:#d97706" onclick="setAvatar('skinColor', '#d97706')"></button>
+          <button type="button" class="color-dot" style="background:#78350f" onclick="setAvatar('skinColor', '#78350f')"></button>
+        </div>
+
+        <!-- لون التيشيرت -->
+        <div class="avatar-controls">
+          <span style="font-size:0.75rem; color:var(--text-muted); width:100%; text-align:center;">لون التيشيرت:</span>
+          <button type="button" class="color-dot" style="background:#0ea5e9" onclick="setAvatar('shirtColor', '#0ea5e9')"></button>
+          <button type="button" class="color-dot" style="background:#ec4899" onclick="setAvatar('shirtColor', '#ec4899')"></button>
+          <button type="button" class="color-dot" style="background:#10b981" onclick="setAvatar('shirtColor', '#10b981')"></button>
+          <button type="button" class="color-dot" style="background:#8b5cf6" onclick="setAvatar('shirtColor', '#8b5cf6')"></button>
+          <button type="button" class="color-dot" style="background:#ef4444" onclick="setAvatar('shirtColor', '#ef4444')"></button>
+        </div>
       </div>
 
       <input type="text" id="player-name" placeholder="اكتب اسمك أو لقبك هنا..." maxlength="20" />
       <button class="btn" onclick="startGame()">بدء الاختبار ⚡</button>
     </div>
 
-    <!-- شاشة الأسئلة -->
     <div id="quiz-screen" class="hidden">
       <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
       
-      <!-- الشخصية تتفاعل مباشرة -->
       <div class="quiz-avatar-wrapper">
         <div class="quiz-avatar" id="quiz-avatar"></div>
       </div>
@@ -486,7 +501,6 @@
       <div id="options-container"></div>
     </div>
 
-    <!-- شاشة النتائج -->
     <div id="result-screen" class="hidden">
       <h1>انتهى التحدي! 🎯</h1>
       <div class="score-banner">
@@ -505,12 +519,11 @@
     </div>
   </div>
 
-  <!-- عرض الاختراق -->
   <div id="breach-overlay" class="breach-overlay hidden">
     <div class="breach-box">
       <div id="sim-phase">
         <div class="breach-tag">[SIMULATION ALERT // SESSION COMPROMISED]</div>
-        <div class="breach-heading">⚠️ تم اختراق الجلسة (محاكاة تعليمية)</div>
+        <div class="breach-heading">⚠️ تم اختراق جهازك</div>
         <div id="console-log" class="console-log"></div>
       </div>
     </div>
@@ -536,7 +549,6 @@
     const scoresRef = ref(db, 'cyber_scores');
     const triggerRef = ref(db, 'cyber_prank_trigger');
 
-    // --- نظام الأصوات Web Audio API ---
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playSound(type = 'click') {
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -577,11 +589,12 @@
       if (e.target.closest('button')) playSound('click');
     });
 
-    // --- تصميم الشخصية (Avatar Generator) ---
     const userAvatar = {
       gender: 'boy',
       eyes: 'normal',
       hairColor: '#1e1b18',
+      skinColor: '#fcd34d',
+      shirtColor: '#0ea5e9',
       expression: 'normal'
     };
 
@@ -614,8 +627,8 @@
       return `
         <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           ${backHair}
-          <path d="M22 95 Q25 72 50 72 Q75 72 78 95 Z" fill="#0ea5e9"/>
-          <circle cx="50" cy="48" r="22" fill="#fcd34d"/>
+          <path d="M22 95 Q25 72 50 72 Q75 72 78 95 Z" fill="${cfg.shirtColor}"/>
+          <circle cx="50" cy="48" r="22" fill="${cfg.skinColor}"/>
           ${eyesSVG}
           ${mouthSVG}
           ${frontHair}
@@ -626,8 +639,8 @@
     window.setAvatar = function(key, value, btnEl) {
       userAvatar[key] = value;
       if (btnEl) {
-        btnEl.parentElement.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
+        btnEl.parentElement.querySelectorAll('.avatar-btn, .color-dot').forEach(b => b.style.outline = 'none');
+        btnEl.style.outline = '2px solid var(--neon-cyan)';
       }
       document.getElementById('avatar-preview').innerHTML = generateAvatarSVG(userAvatar);
     };
@@ -636,7 +649,6 @@
       document.getElementById('avatar-preview').innerHTML = generateAvatarSVG(userAvatar);
     });
 
-    // --- المنطق الأساسي للعبة ---
     const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'omar';
     if (isAdmin) {
       document.getElementById('admin-controls').classList.remove('hidden');
@@ -695,7 +707,6 @@
       document.getElementById('question-text').innerText = `${currentQ + 1}. ${qObj.q}`;
       document.getElementById('progress').style.width = `${((currentQ) / questions.length) * 100}%`;
 
-      // تحديث الشخصية في شاشة الأسئلة
       document.getElementById('quiz-avatar').innerHTML = generateAvatarSVG(userAvatar);
 
       const container = document.getElementById('options-container');
@@ -729,7 +740,6 @@
         playSound('wrong');
       }
 
-      // تحديث تعبير الشخصية بعد الاختيار
       document.getElementById('quiz-avatar').innerHTML = generateAvatarSVG(userAvatar);
 
       setTimeout(() => {
@@ -770,7 +780,7 @@
 
         const medals = ["🥇", "🥈", "🥉"];
         listEl.innerHTML = top3.map((p, i) => {
-          const entryAvatar = p.avatar || {gender:'boy', eyes:'normal', hairColor:'#1e1b18'};
+          const entryAvatar = p.avatar || {gender:'boy', eyes:'normal', hairColor:'#1e1b18', skinColor:'#fcd34d', shirtColor:'#0ea5e9'};
           return `
             <div class="leader-item rank-${i + 1}">
               <div>
@@ -801,7 +811,6 @@
       });
     };
 
-    // ميزة تصفير المتصدرين
     window.resetLeaderboard = function() {
       if (confirm("هل أنت متأكد من تصفير قائمة المتصدرين؟")) {
         set(scoresRef, null);
