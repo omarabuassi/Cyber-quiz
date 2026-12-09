@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحدي الأمن السيبراني | Cyber Challenge</title>
+  <title>تحدي الأمن السيبراني التفاعلي | Cyber Challenge</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -21,6 +21,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Cairo', sans-serif;
+      user-select: none;
     }
 
     body {
@@ -74,18 +75,88 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+    }
+
+    /* تصميم الشخصية - Avatar Builder */
+    .avatar-builder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      border-radius: 12px;
+    }
+
+    .avatar-preview {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: #111a2d;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .avatar-btn {
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .avatar-btn:hover {
+      background: rgba(0, 243, 255, 0.1);
+    }
+
+    .avatar-btn.active {
+      border-color: var(--neon-cyan);
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.1);
     }
 
     input[type="text"] {
       width: 100%;
-      padding: 14px;
+      padding: 12px;
       border-radius: 10px;
       border: 1px solid rgba(0, 243, 255, 0.4);
       background: rgba(7, 11, 20, 0.8);
       color: #fff;
       font-size: 1rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       outline: none;
       text-align: center;
       transition: 0.3s;
@@ -155,6 +226,8 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
+
+    .hidden { display: none !important; }
 
     .progress-bar {
       width: 100%;
@@ -256,6 +329,18 @@
       margin-left: 8px;
     }
 
+    .leaderboard-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      vertical-align: middle;
+      display: inline-block;
+      overflow: hidden;
+      background: #152033;
+      margin-left: 8px;
+      border: 1px solid var(--neon-cyan);
+    }
+
     .breach-overlay {
       position: fixed;
       top: 0;
@@ -319,29 +404,6 @@
       margin-bottom: 18px;
       min-height: 120px;
     }
-
-    .twist-card {
-      border: 1px solid var(--neon-cyan);
-      background: rgba(0, 243, 255, 0.08);
-      border-radius: 12px;
-      padding: 18px;
-      color: var(--text-main);
-    }
-
-    .twist-card h2 {
-      color: var(--neon-cyan);
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .twist-card p {
-      font-size: 0.98rem;
-      line-height: 1.7;
-      margin-bottom: 10px;
-    }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -354,7 +416,35 @@
 
     <div id="start-screen">
       <h1>تحدي الأمن السيبراني 🛡️</h1>
-      <p class="subtitle">أدخل اسمك لاختبار وعيك السيبراني والمنافسة على المراكز الثلاثة الأولى</p>
+      <p class="subtitle">صمم شخصيتك وأدخل اسمك للمنافسة</p>
+
+      <!-- أداة تخصيص الشخصية -->
+      <div class="avatar-builder">
+        <div id="avatar-preview" class="avatar-preview"></div>
+        
+        <!-- الجنس والشعر -->
+        <div class="avatar-controls">
+          <button type="button" class="avatar-btn active" onclick="setAvatar('gender', 'boy', this)">ولد</button>
+          <button type="button" class="avatar-btn" onclick="setAvatar('gender', 'girl', this)">بنت</button>
+        </div>
+
+        <!-- شكل العيون -->
+        <div class="avatar-controls">
+          <button type="button" class="avatar-btn active" onclick="setAvatar('eyes', 'normal', this)">عيون عادية</button>
+          <button type="button" class="avatar-btn" onclick="setAvatar('eyes', 'happy', this)">عيون سعيدة</button>
+          <button type="button" class="avatar-btn" onclick="setAvatar('eyes', 'cyber', this)">نظارة سيبرانية</button>
+        </div>
+
+        <!-- لون الشعر -->
+        <div class="avatar-controls">
+          <button type="button" class="color-dot" style="background:#1e1b18" onclick="setAvatar('hairColor', '#1e1b18')"></button>
+          <button type="button" class="color-dot" style="background:#78350f" onclick="setAvatar('hairColor', '#78350f')"></button>
+          <button type="button" class="color-dot" style="background:#eab308" onclick="setAvatar('hairColor', '#eab308')"></button>
+          <button type="button" class="color-dot" style="background:#38bdf8" onclick="setAvatar('hairColor', '#38bdf8')"></button>
+          <button type="button" class="color-dot" style="background:#ec4899" onclick="setAvatar('hairColor', '#ec4899')"></button>
+        </div>
+      </div>
+
       <input type="text" id="player-name" placeholder="اكتب اسمك أو لقبك هنا..." maxlength="20" />
       <button class="btn" onclick="startGame()">بدء الاختبار ⚡</button>
     </div>
@@ -387,11 +477,12 @@
     <div class="breach-box">
       <div id="sim-phase">
         <div class="breach-tag">[SIMULATION ALERT // SESSION COMPROMISED]</div>
-        <div class="breach-heading">⚠️ تم اختراق جهازك </div>
+        <div class="breach-heading">⚠️ تم اختراق الجلسة (محاكاة تعليمية)</div>
         <div id="console-log" class="console-log"></div>
       </div>
+    </div>
+  </div>
 
-      
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -412,6 +503,109 @@
     const scoresRef = ref(db, 'cyber_scores');
     const triggerRef = ref(db, 'cyber_prank_trigger');
 
+    // --- نظام الأصوات Web Audio API ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(type = 'click') {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(200, now + 0.05);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'correct') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.linearRampToValueAtTime(120, now + 0.2);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+    }
+
+    // تفعيل الصوت تلقائياً عند أي كبسة زر
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button')) playSound('click');
+    });
+
+    // --- تصميم الشخصية (Avatar Generator) ---
+    const userAvatar = {
+      gender: 'boy',
+      eyes: 'normal',
+      hairColor: '#1e1b18',
+      expression: 'normal'
+    };
+
+    function generateAvatarSVG(cfg) {
+      const backHair = cfg.gender === 'girl'
+        ? `<path d="M22 45 Q20 85 32 90 L68 90 Q80 85 78 45 Z" fill="${cfg.hairColor}"/>`
+        : '';
+
+      const frontHair = cfg.gender === 'boy'
+        ? `<path d="M26 42 Q26 16 50 16 Q74 16 74 42 Q65 28 50 30 Q35 28 26 42 Z" fill="${cfg.hairColor}"/>`
+        : `<path d="M25 45 Q25 15 50 15 Q75 15 75 45 Q60 26 50 32 Q40 26 25 45 Z" fill="${cfg.hairColor}"/>`;
+
+      let eyesSVG = '';
+      if (cfg.eyes === 'normal') {
+        eyesSVG = `<circle cx="40" cy="48" r="3.5" fill="#0f172a"/><circle cx="60" cy="48" r="3.5" fill="#0f172a"/>`;
+      } else if (cfg.eyes === 'happy') {
+        eyesSVG = `<path d="M35 49 Q40 43 45 49" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                   <path d="M55 49 Q60 43 65 49" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      } else if (cfg.eyes === 'cyber') {
+        eyesSVG = `<rect x="31" y="42" width="38" height="11" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/><line x1="35" y1="47" x2="65" y2="47" stroke="#e0f2fe" stroke-width="1.5"/>`;
+      }
+
+      // تعابير الوجه التفاعلية
+      let mouthSVG = `<path d="M43 58 Q50 64 57 58" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      if (cfg.expression === 'happy') {
+        mouthSVG = `<path d="M38 56 Q50 70 62 56" stroke="#0f172a" stroke-width="3" fill="#ef4444" stroke-linecap="round"/>`;
+      } else if (cfg.expression === 'sad') {
+        mouthSVG = `<path d="M38 64 Q50 56 62 64" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          ${backHair}
+          <path d="M22 95 Q25 72 50 72 Q75 72 78 95 Z" fill="#0ea5e9"/>
+          <circle cx="50" cy="48" r="22" fill="#fcd34d"/>
+          ${eyesSVG}
+          ${mouthSVG}
+          ${frontHair}
+        </svg>
+      `;
+    }
+
+    window.setAvatar = function(key, value, btnEl) {
+      userAvatar[key] = value;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      document.getElementById('avatar-preview').innerHTML = generateAvatarSVG(userAvatar);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('avatar-preview').innerHTML = generateAvatarSVG(userAvatar);
+    });
+
+    // --- المنطق الأساسي للعبة ---
     const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'omar';
     if (isAdmin) {
       document.getElementById('admin-controls').classList.remove('hidden');
@@ -447,7 +641,6 @@
     let startTime = 0;
     let locked = false;
     let lastTriggerId = null;
-    let revealTimer = null;
     let pageLoadedAt = Date.now();
 
     window.startGame = function() {
@@ -491,9 +684,13 @@
       if (selectedIdx === correctIdx) {
         btnElement.classList.add('correct');
         score += 100;
+        userAvatar.expression = 'happy';
+        playSound('correct');
       } else {
         btnElement.classList.add('wrong');
         allBtns[correctIdx].classList.add('correct');
+        userAvatar.expression = 'sad';
+        playSound('wrong');
       }
 
       setTimeout(() => {
@@ -516,7 +713,8 @@
       push(scoresRef, {
         name: playerName,
         score: score,
-        time: timeTaken
+        time: timeTaken,
+        avatar: userAvatar
       });
 
       onValue(scoresRef, (snapshot) => {
@@ -532,14 +730,21 @@
         const top3 = players.slice(0, 3);
 
         const medals = ["🥇", "🥈", "🥉"];
-        listEl.innerHTML = top3.map((p, i) => `
-          <div class="leader-item rank-${i + 1}">
-            <div><span class="badge">${medals[i]}</span> <strong>${escapeHtml(p.name)}</strong></div>
-            <div style="font-family: 'Share Tech Mono', monospace; color: var(--neon-green);">
-              ${p.score} PTS <span style="font-size:0.8rem; color:var(--text-muted);">(${p.time}s)</span>
+        listEl.innerHTML = top3.map((p, i) => {
+          const entryAvatar = p.avatar || {gender:'boy', eyes:'normal', hairColor:'#1e1b18'};
+          return `
+            <div class="leader-item rank-${i + 1}">
+              <div>
+                <span class="badge">${medals[i]}</span>
+                <span class="leaderboard-avatar">${generateAvatarSVG(entryAvatar)}</span>
+                <strong>${escapeHtml(p.name)}</strong>
+              </div>
+              <div style="font-family: 'Share Tech Mono', monospace; color: var(--neon-green);">
+                ${p.score} PTS <span style="font-size:0.8rem; color:var(--text-muted);">(${p.time}s)</span>
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       });
     }
 
@@ -559,14 +764,9 @@
 
     function runBreachSequence() {
       const overlay = document.getElementById('breach-overlay');
-      const simPhase = document.getElementById('sim-phase');
-      const twistPhase = document.getElementById('twist-phase');
       const logEl = document.getElementById('console-log');
 
-      clearTimeout(revealTimer);
       overlay.classList.remove('hidden');
-      simPhase.classList.remove('hidden');
-      twistPhase.classList.add('hidden');
       logEl.innerHTML = "";
 
       const lines = [
@@ -581,11 +781,6 @@
           logEl.innerHTML += line + "<br>";
         }, idx * 550);
       });
-
-      revealTimer = setTimeout(() => {
-        simPhase.classList.add('hidden');
-        twistPhase.classList.remove('hidden');
-      }, 2600);
     }
 
     onValue(triggerRef, (snapshot) => {
@@ -595,7 +790,6 @@
         lastTriggerId = val.id;
         runBreachSequence();
       } else if (!val.active) {
-        clearTimeout(revealTimer);
         document.getElementById('breach-overlay').classList.add('hidden');
       }
     });
