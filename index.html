@@ -91,12 +91,12 @@
     }
 
     .avatar-preview {
-      width: 90px;
-      height: 90px;
+      width: 85px;
+      height: 85px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #111a2d 60%);
+      background: #111a2d;
       border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -262,7 +262,7 @@
       width: 65px;
       height: 65px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #111a2d 60%);
+      background: #111a2d;
       border: 2px solid var(--neon-cyan);
       box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
       overflow: hidden;
@@ -445,7 +445,7 @@
       <div class="avatar-builder">
         <div id="avatar-preview" class="avatar-preview"></div>
         
-        <!-- الجنس والشعر -->
+        <!-- الجنس -->
         <div class="avatar-controls">
           <button type="button" class="avatar-btn active" onclick="setAvatar('gender', 'boy', this)">ولد</button>
           <button type="button" class="avatar-btn" onclick="setAvatar('gender', 'girl', this)">بنت</button>
@@ -526,7 +526,7 @@
     <div class="breach-box">
       <div id="sim-phase">
         <div class="breach-tag">[SIMULATION ALERT // SESSION COMPROMISED]</div>
-        <div class="breach-heading"> تم اختراق جهازك!!⚠️</div>
+        <div class="breach-heading"> تم اختراق جهلزك!!!⚠️</div>
         <div id="console-log" class="console-log"></div>
       </div>
     </div>
@@ -612,12 +612,12 @@
 
     function generateAvatarSVG(cfg) {
       const backHair = cfg.gender === 'girl'
-        ? `<ellipse cx="50" cy="58" rx="26" ry="24" fill="${cfg.hairColor}"/>`
+        ? `<path d="M22 45 Q20 85 32 90 L68 90 Q80 85 78 45 Z" fill="${cfg.hairColor}"/>`
         : '';
 
       const frontHair = cfg.gender === 'boy'
-        ? `<path d="M22 45 C30 20, 70 20, 78 45 C70 30, 30 30, 22 45 Z" fill="${cfg.hairColor}"/>`
-        : `<path d="M22 42 C20 18, 50 12, 80 42 C70 26, 30 26, 22 42 Z" fill="${cfg.hairColor}"/>`;
+        ? `<path d="M26 42 Q26 16 50 16 Q74 16 74 42 Q65 28 50 30 Q35 28 26 42 Z" fill="${cfg.hairColor}"/>`
+        : `<path d="M25 45 Q25 15 50 15 Q75 15 75 45 Q60 26 50 32 Q40 26 25 45 Z" fill="${cfg.hairColor}"/>`;
 
       let eyesSVG = '';
       if (cfg.eyes === 'normal') {
@@ -640,7 +640,7 @@
         <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           ${backHair}
           <path d="M20 95 Q25 70 50 70 Q75 70 80 95 Z" fill="${cfg.shirtColor}"/>
-          <circle cx="50" cy="48" r="23" fill="${cfg.skinColor}"/>
+          <circle cx="50" cy="48" r="22" fill="${cfg.skinColor}"/>
           ${eyesSVG}
           ${mouthSVG}
           ${frontHair}
