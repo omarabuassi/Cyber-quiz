@@ -62,7 +62,6 @@
       display: block;
     }
 
-    /* Avatar Stage */
     .avatar-stage {
       display: flex;
       flex-direction: column;
@@ -77,6 +76,7 @@
     .avatar-svg {
       width: 145px;
       height: 160px;
+      display: block;
     }
 
     .input-group {
@@ -181,7 +181,6 @@
       transform: scale(0.98);
     }
 
-    /* Quiz Screen */
     .quiz-top-bar {
       display: flex;
       justify-content: space-between;
@@ -202,6 +201,7 @@
     .mini-avatar-wrap svg {
       width: 56px;
       height: 62px;
+      display: block;
     }
 
     .progress-track {
@@ -282,7 +282,6 @@
       display: none;
     }
 
-    /* Results & Leaderboard */
     .score-banner {
       text-align: center;
       background: #0e2429;
@@ -326,7 +325,6 @@
       font-size: 0.92rem;
     }
 
-    /* Admin Panel */
     .admin-panel {
       display: none;
       margin-top: 14px;
@@ -362,7 +360,6 @@
       cursor: pointer;
     }
 
-    /* Simulated Breach Overlay */
     .breach-overlay {
       position: fixed;
       inset: 0;
@@ -406,298 +403,4 @@
 </head>
 <body>
 
-  <div class="app-container">
-    <div class="campaign-header">
-      <div id="campaignTitle" class="campaign-title" title="كلمة المرور قفلك... والرابط المشبوه فخك">كلمة المرور قفلك... والرابط المشبوه فخك</div>
-      <div class="campaign-hashtag">#كلمة_المرور_قفلك_والرابط_المشبوه_فخك</div>
-    </div>
-
-    <!-- الشاشة 1: إعداد الشخصية -->
-    <div id="setupScreen" class="screen active">
-      <div class="avatar-stage">
-        <div id="previewAvatarContainer"></div>
-      </div>
-
-      <div class="input-group">
-        <label for="playerName">اكتب اسمك المستعار للمنافسة:</label>
-        <input type="text" id="playerName" class="text-input" placeholder="مثال: فارس_الوعي" maxlength="18" />
-      </div>
-
-      <div class="customizer-grid">
-        <div class="option-box">
-          <span>الشخصية</span>
-          <div class="pill-row" id="genderOptions">
-            <button type="button" class="pill-btn selected" data-val="male">شاب</button>
-            <button type="button" class="pill-btn" data-val="female">فتاة</button>
-          </div>
-        </div>
-
-        <div class="option-box">
-          <span>شكل العيون</span>
-          <div class="pill-row" id="eyeOptions">
-            <button type="button" class="pill-btn selected" data-val="normal">عادية</button>
-            <button type="button" class="pill-btn" data-val="wide">واسعة</button>
-          </div>
-        </div>
-
-        <div class="option-box">
-          <span>لون البشرة</span>
-          <div class="pill-row" id="skinOptions">
-            <button type="button" class="color-dot selected" data-val="#f3c6a5" style="background:#f3c6a5"></button>
-            <button type="button" class="color-dot" data-val="#dba178" style="background:#dba178"></button>
-            <button type="button" class="color-dot" data-val="#9c6443" style="background:#9c6443"></button>
-          </div>
-        </div>
-
-        <div class="option-box">
-          <span>لون الشعر</span>
-          <div class="pill-row" id="hairOptions">
-            <button type="button" class="color-dot selected" data-val="#1f1f1f" style="background:#1f1f1f"></button>
-            <button type="button" class="color-dot" data-val="#5a3825" style="background:#5a3825"></button>
-            <button type="button" class="color-dot" data-val="#b87b35" style="background:#b87b35"></button>
-          </div>
-        </div>
-
-        <div class="option-box" style="grid-column: span 2;">
-          <span>لون القميص</span>
-          <div class="pill-row" id="shirtOptions">
-            <button type="button" class="color-dot selected" data-val="#2a7b88" style="background:#2a7b88"></button>
-            <button type="button" class="color-dot" data-val="#c89d46" style="background:#c89d46"></button>
-            <button type="button" class="color-dot" data-val="#2e6f40" style="background:#2e6f40"></button>
-            <button type="button" class="color-dot" data-val="#8f2d2d" style="background:#8f2d2d"></button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" id="startBtn" class="primary-btn">ابدأ التحدي (15 سؤالاً)</button>
-    </div>
-
-    <!-- الشاشة 2: الأسئلة -->
-    <div id="quizScreen" class="screen">
-      <div class="quiz-top-bar">
-        <div class="mini-avatar-wrap">
-          <div id="quizAvatarContainer"></div>
-          <div>
-            <div id="displayPlayerName" style="font-weight:700; color:#f4d58d;"></div>
-            <div id="questionCounter" style="font-size:0.82rem; color:#9ad1d4;">السؤال 1 من 15</div>
-          </div>
-        </div>
-        <div style="font-weight:800; color:#f4d58d;">النقاط: <span id="liveScore">0</span></div>
-      </div>
-
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-
-      <div class="question-card">
-        <div id="questionText" class="question-text"></div>
-      </div>
-
-      <div id="choicesContainer" class="choices-list"></div>
-      <div id="feedbackBox" class="feedback-box"></div>
-      <button type="button" id="nextBtn" class="primary-btn" style="display:none; margin-top:12px;">السؤال التالي</button>
-    </div>
-
-    <!-- الشاشة 3: النتيجة ولوحة الصدارة -->
-    <div id="resultScreen" class="screen">
-      <div class="score-banner">
-        <div id="resultAvatarContainer" style="display:flex; justify-content:center; margin-bottom:8px;"></div>
-        <div id="resultTitle" style="font-size:1.1rem; font-weight:700;"></div>
-        <div id="finalScoreText" class="score-number"></div>
-        <div id="resultAdvice" style="font-size:0.9rem; color:#cde6e8;"></div>
-      </div>
-
-      <div class="leaderboard-box">
-        <div class="leaderboard-title">أعلى 3 نتائج في التحدي</div>
-        <div id="leaderboardList">جاري تحميل النتائج...</div>
-      </div>
-
-      <button type="button" id="replayBtn" class="primary-btn">إعادة المحاولة</button>
-    </div>
-
-    <!-- لوحة الأدمن: مفعّلة عبر الرابط (?admin=1 أو ?mode=admin) أو بالضغط 5 مرات على العنوان -->
-    <div id="adminPanel" class="admin-panel">
-      <div style="font-size:0.85rem; color:#fca5a5; font-weight:700;">لوحة تحكم العرض (Admin Mode)</div>
-      <button type="button" id="triggerBreachBtn" class="danger-btn">تفعيل شاشة محاكاة الاختراق التوعوية</button>
-      <button type="button" id="resetBoardBtn" class="secondary-btn">تصفير لوحة الصدارة</button>
-    </div>
-  </div>
-
-  <!-- شاشة محاكاة الاختراق -->
-  <div id="breachOverlay" class="breach-overlay">
-    <div class="breach-code">[SIMULATION ALERT // SYSTEM OVERRIDE DETECTED]</div>
-    <div class="breach-title">⚠️ تم اختراق لوحة النتائج (محاكاة توعوية)</div>
-    <div class="breach-desc">
-      هذه محاكاة آمنة ضمن عرض حملتنا لتوضيح كيف يمكن لثغرة واحدة أو رابط مشبوه أن يسمح للمهاجم بالتحكم في البيانات وتغييرها خلال ثوانٍ.<br><br>
-      <strong>تذكّر دائماً: كلمة المرور قفلك... والرابط المشبوه فخك.</strong>
-    </div>
-    <button type="button" id="closeBreachBtn" class="primary-btn" style="max-width:260px;">إغلاق المحاكاة والعودة</button>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-    const firebaseConfig = {
-      // ضع بيانات Firebase الخاصة بك هنا لمزامنة لوحة الصدارة عبر الإنترنت، أو اتركه ليعمل محلياً تلقائياً
-      databaseURL: ""
-    };
-
-    let db = null;
-    let scoresRef = null;
-    try {
-      if (firebaseConfig.databaseURL) {
-        const app = initializeApp(firebaseConfig);
-        db = getDatabase(app);
-        scoresRef = ref(db, "cyber_campaign_scores");
-      }
-    } catch (e) {
-      db = null;
-    }
-
-    // =========================================================
-    // 15 سؤالاً متنوعاً (محتوى السلايدات + الفيديو + أمن رقمي عام)
-    // مواضع الإجابات الصحيحة متنوعة بالكامل بدون أي نمط متكرر
-    // =========================================================
-    const questions = [
-      {
-        q: "1. بحسب بيانات الواقع الرقمي في فلسطين لعام 2025 (وحدة الجرائم الإلكترونية - الشرطة الفلسطينية)، سُجّلت 5,273 جريمة إلكترونية ونسبة حل 79.5%. ما الدلالة الأدق لهذين الرقمين؟",
-        options: [
-          "أن نسبة الحل المرتفعة تغني المستخدم عن الحذر عند التعامل مع الروابط",
-          "أن حجم الجرائم المسجلة مرتفع ويستوجب الوقاية المسبقة، مع وجود متابعة وجهود حل تعزّز أهمية التوعية والإبلاغ",
-          "أن الجرائم الإلكترونية تحدث فقط عبر أجهزة الحاسوب المكتبية",
-          "أن القضايا المحلولة هي فقط الحالات التي لم يُستخدم فيها رمز تحقق"
-        ],
-        correct: 1,
-        explanation: "ارتفاع العدد المسجل يؤكد الحاجة للوقاية المسبقة، ونسبة الحل 79.5% تبيّن أهمية الإبلاغ الرسمي."
-      },
-      {
-        q: "2. ما أبرز أنماط الجرائم الإلكترونية انتشاراً في الواقع الفلسطيني كما ورد في الحملة؟",
-        options: [
-          "تلف البطاريات، بطء الإنترنت، وتعطل الشاشات",
-          "نسيان كلمات المرور، حذف التطبيقات، وتحديث النظام",
-          "الاحتيال المالي، الابتزاز، التشهير، وانتحال الصفة",
-          "إغلاق الحسابات القديمة، تغيير أسماء المستخدمين، وحظر الإعلانات"
-        ],
-        correct: 2,
-        explanation: "الاحتيال، الابتزاز، التشهير، وانتحال الصفة هي أبرز الأنماط المنتشرة، وغالباً ما تبدأ برابط أو رسالة خداع."
-      },
-      {
-        q: "3. وصلتك رسالة مستعجلة تهدد بإغلاق حسابك خلال ساعات، وتحتوي على رابط مختصر وتعدك بجائزة مالية. أي مجموعة تمثّل علامات الخطر الواردة في العرض؟",
-        options: [
-          "وعود بجوائز وهمية + روابط مختصرة ونطاقات مشبوهة + استعجال وتهديد بإغلاق الحساب",
-          "تفعيل المصادقة الثنائية + كلمة مرور طويلة + الدخول للتطبيق الرسمي",
-          "توثيق الأدلة + حفظ الروابط + تجميد بطاقات الدفع",
-          "تغيير كلمة المرور + تأمين البريد المرتبط + عدم الرد على الأرقام المشبوهة"
-        ],
-        correct: 0,
-        explanation: "الجمع بين الاستعجال، الجوائز الوهمية، والروابط المختصرة من أوضح علامات رسائل الاحتيال."
-      },
-      {
-        q: "4. ما القواعد الثلاث لحماية الحساب قبل وقوع الاختراق كما وردت في عرض الحملة؟",
-        options: [
-          "حذف المحادثات، الاتصال بالبنك، ومشاركة رمز التحقق",
-          "فتح الرابط للتأكد منه، استخدام كلمة مرور واحدة، وإغلاق الهاتف",
-          "تجاهل تحديث التطبيقات، الرد على المكالمات المجهولة، وحفظ كلمة المرور في رسالة",
-          "توقف قبل الضغط وتحقق من الرابط والمرسل + تفعيل المصادقة الثنائية + كلمة مرور قوية وفريدة لكل حساب"
-        ],
-        correct: 3,
-        explanation: "الوقاية تبدأ بالتحقق قبل الضغط، تفعيل المصادقة الثنائية، واعتماد كلمة مرور قوية ومختلفة لكل حساب."
-      },
-      {
-        q: "5. تلقّيت مكالمة أو رسالة من رقم مشبوه يطلب رمز التحقق السري (OTP) ويضع رابطاً للدخول السريع. ما التصرف الواعي الصحيح؟",
-        options: [
-          "إعطاء الرمز للمتصل إذا ذكر اسمك الكامل لتأكيد هويتك",
-          "تجاهل الرابط وعدم إدخال البيانات، وعدم مشاركة أي رمز تحقق أبداً، والدخول للتطبيق الرسمي مباشرة",
-          "الضغط على الرابط المرفق لإلغاء طلب الرمز يدوياً",
-          "إعادة إرسال رمز التحقق في رسالة نصية للتأكد من أنه غير مكرر"
-        ],
-        correct: 1,
-        explanation: "رمز التحقق السري (OTP) خاص بك وحدك، ولا تطلبه أي جهة رسمية موثوقة."
-      },
-      {
-        q: "6. لماذا نُشدّد في الحملة على قاعدة 'الدخول للتطبيقات الرسمية مباشرة' بدلاً من الضغط على الروابط الواردة في الرسائل؟",
-        options: [
-          "لأن التطبيقات الرسمية لا تطلب كلمة مرور عند تسجيل الدخول",
-          "لأن الروابط في الرسائل تمنع وصول إشعارات المصادقة الثنائية",
-          "لأن الروابط المرسلة قد تكون روابط مختصرة أو نطاقات مشبوهة مصممة لسرقة بيانات الدخول",
-          "لأن الدخول للتطبيق الرسمي يغني عن الإبلاغ في حال وقوع احتيال"
-        ],
-        correct: 2,
-        explanation: "الدخول المباشر للتطبيق أو الموقع الرسمي يقطع الطريق على صفحات التصيد المزيفة."
-      },
-      {
-        q: "7. في حال تعرّض شخص للاحتيال الإلكتروني بالفعل، ما الترتيب الصحيح لخطة التصرف الفوري الواردة في الحملة؟",
-        options: [
-          "تغيير كلمة المرور وتأمين البريد والحسابات المرتبطة فوراً ← تجميد بطاقات الدفع والاتصال بالبنك ← توثيق الأدلة وحفظ الروابط وعدم حذف المحادثات ← الإبلاغ الرسمي لوحدة الجرائم الإلكترونية",
-          "الإبلاغ الرسمي لوحدة الجرائم الإلكترونية ← حذف المحادثات ← تغيير كلمة المرور ← الاتصال بالبنك",
-          "تجميد بطاقات الدفع ← حذف جميع الرسائل والروابط من الهاتف ← انتظار تواصل المخترق",
-          "مشاركة الرابط مع الأصدقاء لتحذيرهم ← إغلاق البريد الإلكتروني نهائياً ← تجاهل الإبلاغ الرسمي"
-        ],
-        correct: 0,
-        explanation: "نبدأ باحتواء الحسابات والبريد المرتبط، ثم حماية البطاقات البنكية، ثم حفظ الأدلة دون حذفها، وأخيراً الإبلاغ الرسمي."
-      },
-      {
-        q: "8. وصلك رابط يبدو كأنه تابع لجامعة أو بنك، لكن عنوانه هو `birzeit-login-verify.com` بدلاً من النطاق الرسمي. ما المشكلة هنا؟",
-        options: [
-          "الرابط آمن تماماً لأن اسم المؤسسة مكتوب في بدايته",
-          "الرابط رسمي لكنه مخصص للهواتف فقط",
-          "الرابط مشفر تلقائياً ولا يمكن استخدامه في التصيد",
-          "هذا نطاق خارجي يحاكي الاسم الرسمي لخداع المستخدم وسرقة بياناته"
-        ],
-        correct: 3,
-        explanation: "المحتالون يضعون أسماء مؤسسات معروفة داخل نطاقات جديدة لخداع الضحية."
-      },
-      {
-        q: "9. شخص يستخدم كلمة مرور قوية جداً مثل `P@lestine#2026!9` لكنه يستخدمها نفسها في البريد الإلكتروني وإنستغرام وحساب الجامعة. ما الخطر الأكبر؟",
-        options: [
-          "كلمة المرور قصيرة جداً وسهلة التخمين",
-          "تسريب بيانات موقع واحد قد يفتح بقية الحسابات المرتبطة بنفس كلمة المرور",
-          "الرموز الخاصة تمنع عمل المصادقة الثنائية",
-          "لا يوجد أي خطر ما دامت كلمة المرور تحتوي على أرقام ورموز"
-        ],
-        correct: 1,
-        explanation: "تكرار كلمة المرور يجعل اختراق منصة واحدة كافياً للوصول إلى بقية حساباتك."
-      },
-      {
-        q: "10. فعّلت المصادقة الثنائية (2FA)، ثم أدخلت اسم المستخدم وكلمة المرور ورمز التحقق داخل صفحة مزيفة وصلتك من حساب صديق مخترق. لماذا نجح الاختراق؟",
-        options: [
-          "لأن المصادقة الثنائية لا تعمل على الهواتف الذكية",
-          "لأن رسائل الأصدقاء لا تخضع للحماية الأمنية",
-          "لأنك أدخلت رمز التحقق يدوياً في صفحة التصيد فنقله المهاجم فوراً للجلسة الحقيقية",
-          "لأن كلمات المرور الطويلة تعطل رمز التحقق"
-        ],
-        correct: 2,
-        explanation: "المصادقة الثنائية تحميك من التخمين، لكن إدخال الرمز في موقع مزيف يسلّم الجلسة للمهاجم."
-      },
-      {
-        q: "11. ما المقصود بـ 'الهندسة الاجتماعية' (Social Engineering) في الهجمات الرقمية؟",
-        options: [
-          "التلاعب النفسي بالضحية عبر الخوف أو الطمع أو الاستعجال لدفعها لتسليم بياناتها طوعاً",
-          "برمجة تطبيقات التواصل الاجتماعي لحماية الخصوصية",
-          "تحديث أنظمة التشغيل تلقائياً لإغلاق الثغرات",
-          "تشفير المحادثات بين طرفين لمنع التجسس"
-        ],
-        correct: 0,
-        explanation: "الهندسة الاجتماعية تستهدف ثقة الإنسان وعواطفه بدلاً من اختراق الأجهزة تقنياً."
-      },
-      {
-        q: "12. عند اتصالك بشبكة Wi-Fi عامة ومفتوحة في مقهى أو مكان عام، ما التصرف الأكثر أماناً؟",
-        options: [
-          "إجراء التحويلات البنكية وتغيير كلمات المرور بسرعة قبل انقطاع الشبكة",
-          "إيقاف قفل الشاشة لتسهيل الاتصال التلقائي بالشبكة",
-          "مشاركة رمز التحقق عبر الشبكة العامة لتأكيد الهوية",
-          "تجنب المعاملات المالية أو إدخال بيانات حساسة على الشبكات العامة غير الموثوقة"
-        ],
-        correct: 3,
-        explanation: "الشبكات العامة قد تكون عرضة للتنصت أو هجمات الوسيط، لذا يجب تجنب العمليات الحساسة عليها."
-      },
-      {
-        q: "13. لماذا يُنصح بعدم حذف المحادثات أو الروابط عند التعرض للاحتيال أو الابتزاز الإلكتروني؟",
-        options: [
-          "لأن حذفها يغلق الحساب تلقائياً",
-          "لأنها تمثّل أدلة رقمية ضرورية تساعد وحدة الجرائم الإلكترونية في تتبع الجاني",
-          "لأن الهاتف لا يسمح بحذف الروابط المختصرة",
-          "لأن بقاء الرسالة يمنع المخترق من تغيير كلمة المرور"
-        ],
-        correct: 1,
+  <div
