@@ -85,7 +85,7 @@
 
     .input-group label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin-bottom: 6px;
       color: #cde6e8;
       font-weight: 600;
@@ -403,4 +403,626 @@
 </head>
 <body>
 
-  <div
+  <div class="app-container">
+    <div class="campaign-header">
+      <div id="campaignTitle" class="campaign-title">كلمة المرور قفلك... والرابط المشبوه فخك</div>
+      <div class="campaign-hashtag">#كلمة_المرور_قفلك_والرابط_المشبوه_فخك</div>
+    </div>
+
+    <div id="setupScreen" class="screen active">
+      <div class="avatar-stage">
+        <div id="previewAvatarContainer"></div>
+      </div>
+
+      <div class="input-group">
+        <label for="playerName">اكتب اسمك</label>
+        <input type="text" id="playerName" class="text-input" placeholder="اكتب اسمك" maxlength="18" />
+      </div>
+
+      <div class="customizer-grid">
+        <div class="option-box">
+          <span>الشخصية</span>
+          <div class="pill-row" id="genderOptions">
+            <button type="button" class="pill-btn selected" data-val="male">شاب</button>
+            <button type="button" class="pill-btn" data-val="female">فتاة</button>
+          </div>
+        </div>
+
+        <div class="option-box">
+          <span>شكل العيون</span>
+          <div class="pill-row" id="eyeOptions">
+            <button type="button" class="pill-btn selected" data-val="normal">عادية</button>
+            <button type="button" class="pill-btn" data-val="wide">واسعة</button>
+          </div>
+        </div>
+
+        <div class="option-box">
+          <span>لون البشرة</span>
+          <div class="pill-row" id="skinOptions">
+            <button type="button" class="color-dot selected" data-val="#f3c6a5" style="background:#f3c6a5"></button>
+            <button type="button" class="color-dot" data-val="#dba178" style="background:#dba178"></button>
+            <button type="button" class="color-dot" data-val="#9c6443" style="background:#9c6443"></button>
+          </div>
+        </div>
+
+        <div class="option-box">
+          <span>لون الشعر</span>
+          <div class="pill-row" id="hairOptions">
+            <button type="button" class="color-dot selected" data-val="#1f1f1f" style="background:#1f1f1f"></button>
+            <button type="button" class="color-dot" data-val="#5a3825" style="background:#5a3825"></button>
+            <button type="button" class="color-dot" data-val="#b87b35" style="background:#b87b35"></button>
+          </div>
+        </div>
+
+        <div class="option-box" style="grid-column: span 2;">
+          <span>لون القميص</span>
+          <div class="pill-row" id="shirtOptions">
+            <button type="button" class="color-dot selected" data-val="#2a7b88" style="background:#2a7b88"></button>
+            <button type="button" class="color-dot" data-val="#c89d46" style="background:#c89d46"></button>
+            <button type="button" class="color-dot" data-val="#2e6f40" style="background:#2e6f40"></button>
+            <button type="button" class="color-dot" data-val="#8f2d2d" style="background:#8f2d2d"></button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="startBtn" class="primary-btn">ابدأ التحدي (15 سؤالاً)</button>
+    </div>
+
+    <div id="quizScreen" class="screen">
+      <div class="quiz-top-bar">
+        <div class="mini-avatar-wrap">
+          <div id="quizAvatarContainer"></div>
+          <div>
+            <div id="displayPlayerName" style="font-weight:700; color:#f4d58d;"></div>
+            <div id="questionCounter" style="font-size:0.82rem; color:#9ad1d4;">السؤال 1 من 15</div>
+          </div>
+        </div>
+        <div style="font-weight:800; color:#f4d58d;">النقاط: <span id="liveScore">0</span></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div id="questionText" class="question-text"></div>
+      </div>
+
+      <div id="choicesContainer" class="choices-list"></div>
+      <div id="feedbackBox" class="feedback-box"></div>
+      <button type="button" id="nextBtn" class="primary-btn" style="display:none; margin-top:12px;">السؤال التالي</button>
+    </div>
+
+    <div id="resultScreen" class="screen">
+      <div class="score-banner">
+        <div id="resultAvatarContainer" style="display:flex; justify-content:center; margin-bottom:8px;"></div>
+        <div id="resultTitle" style="font-size:1.1rem; font-weight:700;"></div>
+        <div id="finalScoreText" class="score-number"></div>
+        <div id="resultAdvice" style="font-size:0.9rem; color:#cde6e8;"></div>
+      </div>
+
+      <div class="leaderboard-box">
+        <div class="leaderboard-title">أعلى 3 نتائج في التحدي</div>
+        <div id="leaderboardList">جاري تحميل النتائج...</div>
+      </div>
+
+      <button type="button" id="replayBtn" class="primary-btn">إعادة المحاولة</button>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+      <div style="font-size:0.85rem; color:#fca5a5; font-weight:700;">لوحة تحكم العرض (Admin Mode)</div>
+      <button type="button" id="triggerBreachBtn" class="danger-btn">تفعيل شاشة محاكاة الاختراق التوعوية</button>
+      <button type="button" id="resetBoardBtn" class="secondary-btn">تصفير لوحة الصدارة</button>
+    </div>
+  </div>
+
+  <div id="breachOverlay" class="breach-overlay">
+    <div class="breach-code">[SIMULATION ALERT // SYSTEM OVERRIDE DETECTED]</div>
+    <div class="breach-title">⚠️ تم اختراق لوحة النتائج (محاكاة توعوية)</div>
+    <div class="breach-desc">
+      هذه محاكاة آمنة ضمن عرض حملتنا لتوضيح كيف يمكن لثغرة واحدة أو رابط مشبوه أن يسمح للمهاجم بالتحكم في البيانات وتغييرها خلال ثوانٍ.<br><br>
+      <strong>تذكّر دائماً: كلمة المرور قفلك... والرابط المشبوه فخك.</strong>
+    </div>
+    <button type="button" id="closeBreachBtn" class="primary-btn" style="max-width:260px;">إغلاق المحاكاة والعودة</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. بحسب بيانات الواقع الرقمي في فلسطين لعام 2025 (وحدة الجرائم الإلكترونية - الشرطة الفلسطينية)، سُجّلت 5,273 جريمة إلكترونية ونسبة حل 79.5%. ما الدلالة الأدق لهذين الرقمين؟",
+        options: [
+          "أن نسبة الحل المرتفعة تغني المستخدم عن الحذر عند التعامل مع الروابط",
+          "أن حجم الجرائم المسجلة مرتفع ويستوجب الوقاية المسبقة، مع وجود متابعة وجهود حل تعزّز أهمية التوعية والإبلاغ",
+          "أن الجرائم الإلكترونية تحدث فقط عبر أجهزة الحاسوب المكتبية",
+          "أن القضايا المحلولة هي فقط الحالات التي لم يُستخدم فيها رمز تحقق"
+        ],
+        correct: 1,
+        explanation: "ارتفاع العدد المسجل يؤكد الحاجة للوقاية المسبقة، ونسبة الحل 79.5% تبيّن أهمية الإبلاغ الرسمي."
+      },
+      {
+        q: "2. ما أبرز أنماط الجرائم الإلكترونية انتشاراً في الواقع الفلسطيني كما ورد في الحملة؟",
+        options: [
+          "تلف البطاريات، بطء الإنترنت، وتعطل الشاشات",
+          "نسيان كلمات المرور، حذف التطبيقات، وتحديث النظام",
+          "الاحتيال المالي، الابتزاز، التشهير، وانتحال الصفة",
+          "إغلاق الحسابات القديمة، تغيير أسماء المستخدمين، وحظر الإعلانات"
+        ],
+        correct: 2,
+        explanation: "الاحتيال، الابتزاز، التشهير، وانتحال الصفة هي أبرز الأنماط المنتشرة، وغالباً ما تبدأ برابط أو رسالة خداع."
+      },
+      {
+        q: "3. وصلتك رسالة مستعجلة تهدد بإغلاق حسابك خلال ساعات، وتحتوي على رابط مختصر وتعدك بجائزة مالية. أي مجموعة تمثّل علامات الخطر الواردة في العرض؟",
+        options: [
+          "وعود بجوائز وهمية + روابط مختصرة ونطاقات مشبوهة + استعجال وتهديد بإغلاق الحساب",
+          "تفعيل المصادقة الثنائية + كلمة مرور طويلة + الدخول للتطبيق الرسمي",
+          "توثيق الأدلة + حفظ الروابط + تجميد بطاقات الدفع",
+          "تغيير كلمة المرور + تأمين البريد المرتبط + عدم الرد على الأرقام المشبوهة"
+        ],
+        correct: 0,
+        explanation: "الجمع بين الاستعجال، الجوائز الوهمية، والروابط المختصرة من أوضح علامات رسائل الاحتيال."
+      },
+      {
+        q: "4. ما القواعد الثلاث لحماية الحساب قبل وقوع الاختراق كما وردت في عرض الحملة؟",
+        options: [
+          "حذف المحادثات، الاتصال بالبنك، ومشاركة رمز التحقق",
+          "فتح الرابط للتأكد منه، استخدام كلمة مرور واحدة، وإغلاق الهاتف",
+          "تجاهل تحديث التطبيقات، الرد على المكالمات المجهولة، وحفظ كلمة المرور في رسالة",
+          "توقف قبل الضغط وتحقق من الرابط والمرسل + تفعيل المصادقة الثنائية + كلمة مرور قوية وفريدة لكل حساب"
+        ],
+        correct: 3,
+        explanation: "الوقاية تبدأ بالتحقق قبل الضغط، تفعيل المصادقة الثنائية، واعتماد كلمة مرور قوية ومختلفة لكل حساب."
+      },
+      {
+        q: "5. تلقّيت مكالمة أو رسالة من رقم مشبوه يطلب رمز التحقق السري (OTP) ويضع رابطاً للدخول السريع. ما التصرف الواعي الصحيح؟",
+        options: [
+          "إعطاء الرمز للمتصل إذا ذكر اسمك الكامل لتأكيد هويتك",
+          "تجاهل الرابط وعدم إدخال البيانات، وعدم مشاركة أي رمز تحقق أبداً، والدخول للتطبيق الرسمي مباشرة",
+          "الضغط على الرابط المرفق لإلغاء طلب الرمز يدوياً",
+          "إعادة إرسال رمز التحقق في رسالة نصية للتأكد من أنه غير مكرر"
+        ],
+        correct: 1,
+        explanation: "رمز التحقق السري (OTP) خاص بك وحدك، ولا تطلبه أي جهة رسمية موثوقة."
+      },
+      {
+        q: "6. لماذا نُشدّد في الحملة على قاعدة 'الدخول للتطبيقات الرسمية مباشرة' بدلاً من الضغط على الروابط الواردة في الرسائل؟",
+        options: [
+          "لأن التطبيقات الرسمية لا تطلب كلمة مرور عند تسجيل الدخول",
+          "لأن الروابط في الرسائل تمنع وصول إشعارات المصادقة الثنائية",
+          "لأن الروابط المرسلة قد تكون روابط مختصرة أو نطاقات مشبوهة مصممة لسرقة بيانات الدخول",
+          "لأن الدخول للتطبيق الرسمي يغني عن الإبلاغ في حال وقوع احتيال"
+        ],
+        correct: 2,
+        explanation: "الدخول المباشر للتطبيق أو الموقع الرسمي يقطع الطريق على صفحات التصيد المزيفة."
+      },
+      {
+        q: "7. في حال تعرّض شخص للاحتيال الإلكتروني بالفعل، ما الترتيب الصحيح لخطة التصرف الفوري الواردة في الحملة؟",
+        options: [
+          "تغيير كلمة المرور وتأمين البريد والحسابات المرتبطة فوراً ← تجميد بطاقات الدفع والاتصال بالبنك ← توثيق الأدلة وحفظ الروابط وعدم حذف المحادثات ← الإبلاغ الرسمي لوحدة الجرائم الإلكترونية",
+          "الإبلاغ الرسمي لوحدة الجرائم الإلكترونية ← حذف المحادثات ← تغيير كلمة المرور ← الاتصال بالبنك",
+          "تجميد بطاقات الدفع ← حذف جميع الرسائل والروابط من الهاتف ← انتظار تواصل المخترق",
+          "مشاركة الرابط مع الأصدقاء لتحذيرهم ← إغلاق البريد الإلكتروني نهائياً ← تجاهل الإبلاغ الرسمي"
+        ],
+        correct: 0,
+        explanation: "نبدأ باحتواء الحسابات والبريد المرتبط، ثم حماية البطاقات البنكية، ثم حفظ الأدلة دون حذفها، وأخيراً الإبلاغ الرسمي."
+      },
+      {
+        q: "8. وصلك رابط يبدو كأنه تابع لجامعة أو بنك، لكن عنوانه هو birzeit-login-verify.com بدلاً من النطاق الرسمي. ما المشكلة هنا؟",
+        options: [
+          "الرابط آمن تماماً لأن اسم المؤسسة مكتوب في بدايته",
+          "الرابط رسمي لكنه مخصص للهواتف فقط",
+          "الرابط مشفر تلقائياً ولا يمكن استخدامه في التصيد",
+          "هذا نطاق خارجي يحاكي الاسم الرسمي لخداع المستخدم وسرقة بياناته"
+        ],
+        correct: 3,
+        explanation: "المحتالون يضعون أسماء مؤسسات معروفة داخل نطاقات جديدة لخداع الضحية."
+      },
+      {
+        q: "9. شخص يستخدم كلمة مرور قوية جداً مثل P@lestine#2026!9 لكنه يستخدمها نفسها في البريد الإلكتروني وإنستغرام وحساب الجامعة. ما الخطر الأكبر؟",
+        options: [
+          "كلمة المرور قصيرة جداً وسهلة التخمين",
+          "تسريب بيانات موقع واحد قد يفتح بقية الحسابات المرتبطة بنفس كلمة المرور",
+          "الرموز الخاصة تمنع عمل المصادقة الثنائية",
+          "لا يوجد أي خطر ما دامت كلمة المرور تحتوي على أرقام ورموز"
+        ],
+        correct: 1,
+        explanation: "تكرار كلمة المرور يجعل اختراق منصة واحدة كافياً للوصول إلى بقية حساباتك."
+      },
+      {
+        q: "10. فعّلت المصادقة الثنائية (2FA)، ثم أدخلت اسم المستخدم وكلمة المرور ورمز التحقق داخل صفحة مزيفة وصلتك من حساب صديق مخترق. لماذا نجح الاختراق؟",
+        options: [
+          "لأن المصادقة الثنائية لا تعمل على الهواتف الذكية",
+          "لأن رسائل الأصدقاء لا تخضع للحماية الأمنية",
+          "لأنك أدخلت رمز التحقق يدوياً في صفحة التصيد فنقله المهاجم فوراً للجلسة الحقيقية",
+          "لأن كلمات المرور الطويلة تعطل رمز التحقق"
+        ],
+        correct: 2,
+        explanation: "المصادقة الثنائية تحميك من التخمين، لكن إدخال الرمز في موقع مزيف يسلّم الجلسة للمهاجم."
+      },
+      {
+        q: "11. ما المقصود بـ 'الهندسة الاجتماعية' (Social Engineering) في الهجمات الرقمية؟",
+        options: [
+          "التلاعب النفسي بالضحية عبر الخوف أو الطمع أو الاستعجال لدفعها لتسليم بياناتها طوعاً",
+          "برمجة تطبيقات التواصل الاجتماعي لحماية الخصوصية",
+          "تحديث أنظمة التشغيل تلقائياً لإغلاق الثغرات",
+          "تشفير المحادثات بين طرفين لمنع التجسس"
+        ],
+        correct: 0,
+        explanation: "الهندسة الاجتماعية تستهدف ثقة الإنسان وعواطفه بدلاً من اختراق الأجهزة تقنياً."
+      },
+      {
+        q: "12. عند اتصالك بشبكة Wi-Fi عامة ومفتوحة في مقهى أو مكان عام، ما التصرف الأكثر أماناً؟",
+        options: [
+          "إجراء التحويلات البنكية وتغيير كلمات المرور بسرعة قبل انقطاع الشبكة",
+          "إيقاف قفل الشاشة لتسهيل الاتصال التلقائي بالشبكة",
+          "مشاركة رمز التحقق عبر الشبكة العامة لتأكيد الهوية",
+          "تجنب المعاملات المالية أو إدخال بيانات حساسة على الشبكات العامة غير الموثوقة"
+        ],
+        correct: 3,
+        explanation: "الشبكات العامة قد تكون عرضة للتنصت أو هجمات الوسيط، لذا يجب تجنب العمليات الحساسة عليها."
+      },
+      {
+        q: "13. لماذا يُنصح بعدم حذف المحادثات أو الروابط عند التعرض للاحتيال أو الابتزاز الإلكتروني؟",
+        options: [
+          "لأن حذفها يغلق الحساب تلقائياً",
+          "لأنها تمثّل أدلة رقمية ضرورية تساعد وحدة الجرائم الإلكترونية في تتبع الجاني",
+          "لأن الهاتف لا يسمح بحذف الروابط المختصرة",
+          "لأن بقاء الرسالة يمنع المخترق من تغيير كلمة المرور"
+        ],
+        correct: 1,
+        explanation: "توثيق الروابط والرسائل وحفظها خطوة أساسية قبل التوجه للجهات المختصة."
+      },
+      {
+        q: "14. أي ممارسة مما يلي تزيد من أمان البريد الإلكتروني الأساسي المرتبط ببقية حساباتك؟",
+        options: [
+          "استخدام نفس كلمة مرور مواقع التواصل الاجتماعي لتسهيل التذكر",
+          "حفظ كلمة مرور البريد في ملاحظة عامة أو محادثة",
+          "تخصيص كلمة مرور قوية وفريدة له مع تفعيل المصادقة الثنائية ومراجعة الأجهزة المتصلة",
+          "فتح جميع المرفقات المجهولة للتأكد من محتواها"
+        ],
+        correct: 2,
+        explanation: "البريد الإلكتروني هو مفتاح استعادة أغلب الحسابات، وتأمينه يحمي منظومتك الرقمية كاملة."
+      },
+      {
+        q: "15. ما الرسالة الجوهرية التي تلخّص خط الدفاع الأول في حملتنا التوعوية؟",
+        options: [
+          "الاعتماد الكامل على الحظ وتجاهل التحديثات الأمنية",
+          "مشاركة رموز التحقق مع الأصدقاء عند الحاجة",
+          "الضغط السريع على الروابط قبل انتهاء المهلة",
+          "وعيك الرقمي هو خط دفاعك الأول: كلمة المرور قفلك... والرابط المشبوه فخك"
+        ],
+        correct: 3,
+        explanation: "الوعي والتحقق قبل أي خطوة هما الأساس لحماية حساباتك ومعلوماتك."
+      }
+    ];
+
+    const avatarState = {
+      gender: "male",
+      eyes: "normal",
+      skin: "#f3c6a5",
+      hair: "#1f1f1f",
+      shirt: "#2a7b88"
+    };
+
+    function renderAvatarSVG(mood) {
+      const stateMood = mood || "neutral";
+      const { gender, eyes, skin, hair, shirt } = avatarState;
+
+      // الرقبة قصيرة وتدخل داخل الجسم (من y=86 إلى y=108) بينما القميص يبدأ من y=99 بدون أي فراغ
+      const shortNeckMarkup = '<rect x="61" y="86" width="18" height="22" fill="' + skin + '" />';
+
+      // الجسم والأكتاف مشبوكين مباشرة بالرقبة عند y=99
+      const bodyShirtMarkup = '<path d="M24 155 L24 126 Q24 100 54 99 L86 99 Q116 100 116 126 L116 155 Z" fill="' + shirt + '" />'
+        + '<path d="M58 99 Q70 110 82 99 Z" fill="' + skin + '" />'
+        + '<path d="M56 99 Q70 112 84 99" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.4" stroke-linecap="round" />';
+
+      // شعر البنت: كثيف ومنسدل
+      const femaleHairBack = gender === "female"
+        ? '<path d="M32 54 C24 82, 26 120, 44 132 L96 132 C114 120, 116 82, 108 54 C104 30, 36 30, 32 54 Z" fill="' + hair + '" />'
+        : "";
+
+      const femaleHairFront = gender === "female"
+        ? '<path d="M36 56 C36 22, 104 22, 104 56 C96 41, 80 37, 70 45 C60 37, 44 41, 36 56 Z" fill="' + hair + '" />'
+        : "";
+
+      // شعر الولد: أطول وأكثف ومتصل تماماً بالرأس والجوانب بدون أي فراغ
+      const maleHairBack = gender === "male"
+        ? '<path d="M36 58 C34 30, 50 20, 70 20 C90 20, 106 30, 104 58 L102 74 C98 76, 94 74, 94 64 L46 64 C46 74, 42 76, 38 74 Z" fill="' + hair + '" />'
+        : "";
+
+      const maleHairFront = gender === "male"
+        ? '<path d="M38 58 C36 28, 52 20, 70 20 C88 20, 104 28, 102 58 C99 44, 92 38, 84 37 C76 43, 62 44, 52 38 C44 40, 40 48, 38 58 Z" fill="' + hair + '" />'
+        : "";
+
+      const eyesMarkup = eyes === "wide"
+        ? '<circle cx="57" cy="63" r="6" fill="#ffffff" /><circle cx="83" cy="63" r="6" fill="#ffffff" /><circle cx="57" cy="63" r="3.4" fill="#181818" /><circle cx="83" cy="63" r="3.4" fill="#181818" /><circle cx="58.2" cy="61.8" r="1.1" fill="#ffffff" /><circle cx="84.2" cy="61.8" r="1.1" fill="#ffffff" />'
+        : '<circle cx="57" cy="63" r="3.6" fill="#181818" /><circle cx="83" cy="63" r="3.6" fill="#181818" /><circle cx="58" cy="62" r="1" fill="#ffffff" /><circle cx="84" cy="62" r="1" fill="#ffffff" />';
+
+      const browsMarkup = stateMood === "sad"
+        ? '<path d="M50 55 Q57 52 63 56" stroke="#2b1b12" stroke-width="2.4" fill="none" stroke-linecap="round" /><path d="M77 56 Q83 52 90 55" stroke="#2b1b12" stroke-width="2.4" fill="none" stroke-linecap="round" />'
+        : '<path d="M50 54 Q57 50 64 54" stroke="#2b1b12" stroke-width="2.4" fill="none" stroke-linecap="round" /><path d="M76 54 Q83 50 90 54" stroke="#2b1b12" stroke-width="2.4" fill="none" stroke-linecap="round" />';
+
+      let mouthMarkup = '<path d="M61 80 Q70 85 79 80" stroke="#3b2316" stroke-width="2.8" fill="none" stroke-linecap="round" />';
+      if (stateMood === "happy") {
+        mouthMarkup = '<path d="M58 78 Q70 91 82 78 Z" fill="#ffffff" stroke="#3b2316" stroke-width="2.2" />';
+      } else if (stateMood === "sad") {
+        mouthMarkup = '<path d="M60 86 Q70 77 80 86" stroke="#3b2316" stroke-width="2.8" fill="none" stroke-linecap="round" />';
+      }
+
+      return '<svg class="avatar-svg" viewBox="0 0 140 155" xmlns="http://www.w3.org/2000/svg">'
+        + femaleHairBack
+        + maleHairBack
+        + shortNeckMarkup
+        + bodyShirtMarkup
+        + '<circle cx="41" cy="64" r="5.2" fill="' + skin + '" />'
+        + '<circle cx="99" cy="64" r="5.2" fill="' + skin + '" />'
+        + '<circle cx="70" cy="62" r="29" fill="' + skin + '" />'
+        + femaleHairFront
+        + maleHairFront
+        + browsMarkup
+        + eyesMarkup
+        + '<path d="M70 64 L68 72 L72 72" fill="none" stroke="#8c583a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />'
+        + mouthMarkup
+        + '</svg>';
+    }
+
+    function updateAllAvatars(mood) {
+      const m = mood || "neutral";
+      document.getElementById("previewAvatarContainer").innerHTML = renderAvatarSVG(m);
+      document.getElementById("quizAvatarContainer").innerHTML = renderAvatarSVG(m);
+      document.getElementById("resultAvatarContainer").innerHTML = renderAvatarSVG(m);
+    }
+
+    let audioCtx = null;
+    function unlockAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playTone(type) {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === "click") {
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.08, now);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "correct") {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(165, now + 0.12);
+          gain.gain.setValueAtTime(0.1, now);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function bindCustomizer(containerId, key) {
+      const container = document.getElementById(containerId);
+      container.addEventListener("click", function(e) {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        playTone("click");
+        container.querySelectorAll("button").forEach(function(b) {
+          b.classList.remove("selected");
+        });
+        btn.classList.add("selected");
+        avatarState[key] = btn.getAttribute("data-val");
+        updateAllAvatars("neutral");
+      });
+    }
+
+    bindCustomizer("genderOptions", "gender");
+    bindCustomizer("eyeOptions", "eyes");
+    bindCustomizer("skinOptions", "skin");
+    bindCustomizer("hairOptions", "hair");
+    bindCustomizer("shirtOptions", "shirt");
+    updateAllAvatars("neutral");
+
+    let currentIdx = 0;
+    let score = 0;
+    let playerName = "";
+
+    const setupScreen = document.getElementById("setupScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    function showScreen(screen) {
+      [setupScreen, quizScreen, resultScreen].forEach(function(s) {
+        s.classList.remove("active");
+      });
+      screen.classList.add("active");
+    }
+
+    function getLocalScores() {
+      try {
+        return JSON.parse(localStorage.getItem("cyber_scores_fallback") || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalScore(name, pts) {
+      try {
+        const list = getLocalScores();
+        list.push({ name: name, score: pts, ts: Date.now() });
+        localStorage.setItem("cyber_scores_fallback", JSON.stringify(list));
+        renderLeaderboard(list);
+      } catch (e) {}
+    }
+
+    function renderLeaderboard(entries) {
+      const listEl = document.getElementById("leaderboardList");
+      const maxPts = questions.length * 10;
+      if (!entries || entries.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; color:#9ad1d4; font-size:0.88rem;">لا توجد نتائج مسجلة بعد</div>';
+        return;
+      }
+      const top3 = entries.slice().sort(function(a, b) { return b.score - a.score; }).slice(0, 3);
+      const medals = ["🥇", "🥈", "🥉"];
+      listEl.innerHTML = top3.map(function(entry, i) {
+        return '<div class="leader-item"><span>' + medals[i] + ' <strong>' + entry.name + '</strong></span><span style="color:#f4d58d; font-weight:800;">' + entry.score + ' / ' + maxPts + '</span></div>';
+      }).join("");
+    }
+
+    renderLeaderboard(getLocalScores());
+
+    document.getElementById("startBtn").addEventListener("click", function() {
+      unlockAudio();
+      playTone("click");
+      const rawName = document.getElementById("playerName").value.trim();
+      playerName = rawName || "متحدّي الوعي";
+      currentIdx = 0;
+      score = 0;
+      document.getElementById("displayPlayerName").textContent = playerName;
+      document.getElementById("liveScore").textContent = "0";
+      updateAllAvatars("neutral");
+      showScreen(quizScreen);
+      loadQuestion();
+    });
+
+    function loadQuestion() {
+      const item = questions[currentIdx];
+      document.getElementById("questionCounter").textContent = "السؤال " + (currentIdx + 1) + " من " + questions.length;
+      document.getElementById("progressFill").style.width = (((currentIdx + 1) / questions.length) * 100) + "%";
+      document.getElementById("questionText").textContent = item.q;
+
+      const choicesContainer = document.getElementById("choicesContainer");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const nextBtn = document.getElementById("nextBtn");
+
+      choicesContainer.innerHTML = "";
+      feedbackBox.style.display = "none";
+      nextBtn.style.display = "none";
+      updateAllAvatars("neutral");
+
+      const letters = ["أ", "ب", "ج", "د"];
+      item.options.forEach(function(optText, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = letters[idx] + ") " + optText;
+        btn.addEventListener("click", function() {
+          handleAnswer(idx, btn);
+        });
+        choicesContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, clickedBtn) {
+      const item = questions[currentIdx];
+      const allBtns = document.querySelectorAll("#choicesContainer .choice-btn");
+      allBtns.forEach(function(b) { b.disabled = true; });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      if (selectedIdx === item.correct) {
+        clickedBtn.classList.add("correct");
+        score += 10;
+        document.getElementById("liveScore").textContent = score;
+        playTone("correct");
+        updateAllAvatars("happy");
+        feedbackBox.innerHTML = "<strong>إجابة صحيحة!</strong> " + item.explanation;
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[item.correct].classList.add("correct");
+        playTone("wrong");
+        updateAllAvatars("sad");
+        feedbackBox.innerHTML = "<strong>انتبه للفخ!</strong> " + item.explanation;
+      }
+
+      feedbackBox.style.display = "block";
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIdx === questions.length - 1 ? "عرض النتيجة ولوحة الصدارة" : "السؤال التالي";
+      nextBtn.style.display = "block";
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", function() {
+      playTone("click");
+      currentIdx++;
+      if (currentIdx < questions.length) {
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function finishQuiz() {
+      showScreen(resultScreen);
+      const maxScore = questions.length * 10;
+      document.getElementById("resultTitle").textContent = "أحسنت يا " + playerName + "!";
+      document.getElementById("finalScoreText").textContent = score + " / " + maxScore;
+
+      if (score >= 120) {
+        updateAllAvatars("happy");
+        document.getElementById("resultAdvice").textContent = "وعيك الرقمي ممتاز! أنت تميّز الفخاخ الإلكترونية بذكاء.";
+      } else if (score >= 80) {
+        updateAllAvatars("neutral");
+        document.getElementById("resultAdvice").textContent = "مستوى جيد، راجع علامات الخطر والقواعد الثلاث لتكون أكثر أماناً.";
+      } else {
+        updateAllAvatars("sad");
+        document.getElementById("resultAdvice").textContent = "انتبه! الروابط المختصرة وطلب رمز التحقق فخاخ شائعة، تذكّر دائماً: كلمة المرور قفلك.";
+      }
+
+      saveLocalScore(playerName, score);
+    }
+
+    document.getElementById("replayBtn").addEventListener("click", function() {
+      playTone("click");
+      showScreen(setupScreen);
+    });
+
+    const adminPanel = document.getElementById("adminPanel");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "1" || params.get("mode") === "admin" || params.has("admin")) {
+      adminPanel.classList.add("visible");
+    }
+
+    let titleTapCount = 0;
+    let titleTapTimer = null;
+    document.getElementById("campaignTitle").addEventListener("click", function() {
+      titleTapCount++;
+      clearTimeout(titleTapTimer);
+      titleTapTimer = setTimeout(function() { titleTapCount = 0; }, 1500);
+      if (titleTapCount >= 5) {
+        adminPanel.classList.toggle("visible");
+        titleTapCount = 0;
+      }
+    });
+
+    document.getElementById("triggerBreachBtn").addEventListener("click", function() {
+      playTone("wrong");
+      document.getElementById("breachOverlay").classList.add("active");
+    });
+
+    document.getElementById("closeBreachBtn").addEventListener("click", function() {
+      document.getElementById("breachOverlay").classList.remove("active");
+    });
+
+    document.getElementById("resetBoardBtn").addEventListener("click", function() {
+      try { localStorage.removeItem("cyber_scores_fallback"); } catch (e) {}
+      renderLeaderboard([]);
+      playTone("click");
+    });
+  </script>
+</body>
+</html>
