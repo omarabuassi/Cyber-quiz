@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>كلمة المرور قفلك... والرابط المشبوه فخك | اختبار الوعي الرقمي</title>
+  <title>كلمة المرور قفلك... والرابط المشبوه فخك | تحدي الوعي الرقمي</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,7 +24,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       background: #133137;
       border: 2px solid #2b636e;
       border-radius: 20px;
@@ -36,6 +36,7 @@
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid #285a64;
+      user-select: none;
     }
 
     .campaign-title {
@@ -43,6 +44,7 @@
       font-weight: 800;
       color: #f4d58d;
       margin-bottom: 6px;
+      cursor: pointer;
     }
 
     .campaign-hashtag {
@@ -60,12 +62,12 @@
       display: block;
     }
 
-    /* Avatar Preview */
+    /* Avatar Stage */
     .avatar-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 10px 0 16px;
+      margin: 8px 0 16px;
       background: #0e2429;
       border-radius: 16px;
       padding: 14px;
@@ -73,8 +75,8 @@
     }
 
     .avatar-svg {
-      width: 130px;
-      height: 145px;
+      width: 145px;
+      height: 160px;
     }
 
     .input-group {
@@ -133,12 +135,12 @@
     }
 
     .pill-btn {
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 8px;
       border: 1px solid #357380;
       background: #163a42;
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -150,8 +152,8 @@
     }
 
     .color-dot {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
@@ -198,8 +200,24 @@
     }
 
     .mini-avatar-wrap svg {
-      width: 52px;
-      height: 58px;
+      width: 56px;
+      height: 62px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #0c1f23;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #f4d58d;
+      transition: width 0.25s ease;
     }
 
     .question-card {
@@ -211,7 +229,7 @@
     }
 
     .question-text {
-      font-size: 1.02rem;
+      font-size: 1rem;
       line-height: 1.65;
       color: #ffffff;
       font-weight: 600;
@@ -226,12 +244,12 @@
     .choice-btn {
       width: 100%;
       text-align: right;
-      padding: 13px 15px;
+      padding: 12px 15px;
       border-radius: 12px;
       border: 1.5px solid #2e6773;
       background: #173c44;
       color: #f4f7f6;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       line-height: 1.5;
       cursor: pointer;
     }
@@ -308,7 +326,7 @@
       font-size: 0.92rem;
     }
 
-    /* Admin Controls & Simulated Breach Overlay */
+    /* Admin Panel */
     .admin-panel {
       display: none;
       margin-top: 14px;
@@ -344,6 +362,7 @@
       cursor: pointer;
     }
 
+    /* Simulated Breach Overlay */
     .breach-overlay {
       position: fixed;
       inset: 0;
@@ -389,11 +408,11 @@
 
   <div class="app-container">
     <div class="campaign-header">
-      <div class="campaign-title">كلمة المرور قفلك... والرابط المشبوه فخك</div>
+      <div id="campaignTitle" class="campaign-title" title="كلمة المرور قفلك... والرابط المشبوه فخك">كلمة المرور قفلك... والرابط المشبوه فخك</div>
       <div class="campaign-hashtag">#كلمة_المرور_قفلك_والرابط_المشبوه_فخك</div>
     </div>
 
-    <!-- الشاشة 1: إعداد الشخصية والاسم -->
+    <!-- الشاشة 1: إعداد الشخصية -->
     <div id="setupScreen" class="screen active">
       <div class="avatar-stage">
         <div id="previewAvatarContainer"></div>
@@ -450,7 +469,7 @@
         </div>
       </div>
 
-      <button type="button" id="startBtn" class="primary-btn">ابدأ التحدي الآن</button>
+      <button type="button" id="startBtn" class="primary-btn">ابدأ التحدي (15 سؤالاً)</button>
     </div>
 
     <!-- الشاشة 2: الأسئلة -->
@@ -460,10 +479,14 @@
           <div id="quizAvatarContainer"></div>
           <div>
             <div id="displayPlayerName" style="font-weight:700; color:#f4d58d;"></div>
-            <div id="questionCounter" style="font-size:0.82rem; color:#9ad1d4;">السؤال 1 من 6</div>
+            <div id="questionCounter" style="font-size:0.82rem; color:#9ad1d4;">السؤال 1 من 15</div>
           </div>
         </div>
         <div style="font-weight:800; color:#f4d58d;">النقاط: <span id="liveScore">0</span></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
       </div>
 
       <div class="question-card">
@@ -490,17 +513,17 @@
       </div>
 
       <button type="button" id="replayBtn" class="primary-btn">إعادة المحاولة</button>
+    </div>
 
-      <!-- لوحة الأدمن تظهر فقط عند إضافة ?admin=1 للرابط -->
-      <div id="adminPanel" class="admin-panel">
-        <div style="font-size:0.85rem; color:#fca5a5; font-weight:700;">وضع العرض الخاص (Admin Mode)</div>
-        <button type="button" id="triggerBreachBtn" class="danger-btn">تفعيل محاكاة الاختراق التوعوية</button>
-        <button type="button" id="resetBoardBtn" class="secondary-btn">تصفير لوحة الصدارة</button>
-      </div>
+    <!-- لوحة الأدمن: مفعّلة عبر الرابط (?admin=1 أو ?mode=admin) أو بالضغط 5 مرات على العنوان -->
+    <div id="adminPanel" class="admin-panel">
+      <div style="font-size:0.85rem; color:#fca5a5; font-weight:700;">لوحة تحكم العرض (Admin Mode)</div>
+      <button type="button" id="triggerBreachBtn" class="danger-btn">تفعيل شاشة محاكاة الاختراق التوعوية</button>
+      <button type="button" id="resetBoardBtn" class="secondary-btn">تصفير لوحة الصدارة</button>
     </div>
   </div>
 
-  <!-- شاشة محاكاة الاختراق التوعوية للعرض -->
+  <!-- شاشة محاكاة الاختراق -->
   <div id="breachOverlay" class="breach-overlay">
     <div class="breach-code">[SIMULATION ALERT // SYSTEM OVERRIDE DETECTED]</div>
     <div class="breach-title">⚠️ تم اختراق لوحة النتائج (محاكاة توعوية)</div>
@@ -512,12 +535,11 @@
   </div>
 
   <script type="module">
-    // ملاحظة: ضع إعدادات Firebase الخاصة بمشروعك هنا لتفعيل لوحة الصدارة السحابية
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
-      // ضع بيانات مشروعك من Firebase هنا إن كانت مفصولة، أو أبقِ الكود كما هو وسيعمل محلياً تلقائياً كخطة بديلة
+      // ضع بيانات Firebase الخاصة بك هنا لمزامنة لوحة الصدارة عبر الإنترنت، أو اتركه ليعمل محلياً تلقائياً
       databaseURL: ""
     };
 
@@ -533,363 +555,149 @@
       db = null;
     }
 
-    // ==========================================
-    // الأسئلة الجديدة المبنية على عرض البوربوينت
-    // تم تنويع مواضع الإجابة الصحيحة (1، 3، 0، 2، 3، 1) لمنع تكرار النمط
-    // ==========================================
+    // =========================================================
+    // 15 سؤالاً متنوعاً (محتوى السلايدات + الفيديو + أمن رقمي عام)
+    // مواضع الإجابات الصحيحة متنوعة بالكامل بدون أي نمط متكرر
+    // =========================================================
     const questions = [
       {
-        q: "بحسب بيانات الواقع الرقمي في فلسطين لعام 2025 (وحدة الجرائم الإلكترونية - الشرطة الفلسطينية)، سُجّلت 5,273 جريمة إلكترونية وبلغت نسبة القضايا المحلولة 79.5%. ما الدلالة الأدق لاجتماع هذين الرقمين؟",
+        q: "1. بحسب بيانات الواقع الرقمي في فلسطين لعام 2025 (وحدة الجرائم الإلكترونية - الشرطة الفلسطينية)، سُجّلت 5,273 جريمة إلكترونية ونسبة حل 79.5%. ما الدلالة الأدق لهذين الرقمين؟",
         options: [
           "أن نسبة الحل المرتفعة تغني المستخدم عن الحذر عند التعامل مع الروابط",
           "أن حجم الجرائم المسجلة مرتفع ويستوجب الوقاية المسبقة، مع وجود متابعة وجهود حل تعزّز أهمية التوعية والإبلاغ",
-          "أن الجرائم الإلكترونية تقتصر فقط على مستخدمي الحواسيب المكتبية",
-          "أن القضايا غير المحلولة هي فقط الحالات التي لم تُستخدم فيها كلمة مرور"
+          "أن الجرائم الإلكترونية تحدث فقط عبر أجهزة الحاسوب المكتبية",
+          "أن القضايا المحلولة هي فقط الحالات التي لم يُستخدم فيها رمز تحقق"
         ],
-        correct: 1, // الخيار الثاني (ب)
-        explanation: "ارتفاع العدد المسجل يؤكد الحاجة للوقاية المسبقة، ونسبة الحل 79.5% تبيّن أهمية الإبلاغ الرسمي وعدم السكوت."
+        correct: 1,
+        explanation: "ارتفاع العدد المسجل يؤكد الحاجة للوقاية المسبقة، ونسبة الحل 79.5% تبيّن أهمية الإبلاغ الرسمي."
       },
       {
-        q: "وصلتك رسالة مستعجلة تهدد بإغلاق حسابك خلال ساعات، وتحتوي على رابط مختصر وتعدك بجائزة مالية إذا أكّدت بياناتك فوراً. أي مجموعة تمثّل علامات الخطر الواردة في عرض الحملة؟",
+        q: "2. ما أبرز أنماط الجرائم الإلكترونية انتشاراً في الواقع الفلسطيني كما ورد في الحملة؟",
         options: [
+          "تلف البطاريات، بطء الإنترنت، وتعطل الشاشات",
+          "نسيان كلمات المرور، حذف التطبيقات، وتحديث النظام",
+          "الاحتيال المالي، الابتزاز، التشهير، وانتحال الصفة",
+          "إغلاق الحسابات القديمة، تغيير أسماء المستخدمين، وحظر الإعلانات"
+        ],
+        correct: 2,
+        explanation: "الاحتيال، الابتزاز، التشهير، وانتحال الصفة هي أبرز الأنماط المنتشرة، وغالباً ما تبدأ برابط أو رسالة خداع."
+      },
+      {
+        q: "3. وصلتك رسالة مستعجلة تهدد بإغلاق حسابك خلال ساعات، وتحتوي على رابط مختصر وتعدك بجائزة مالية. أي مجموعة تمثّل علامات الخطر الواردة في العرض؟",
+        options: [
+          "وعود بجوائز وهمية + روابط مختصرة ونطاقات مشبوهة + استعجال وتهديد بإغلاق الحساب",
           "تفعيل المصادقة الثنائية + كلمة مرور طويلة + الدخول للتطبيق الرسمي",
           "توثيق الأدلة + حفظ الروابط + تجميد بطاقات الدفع",
-          "تغيير كلمة المرور + تأمين البريد المرتبط + عدم الرد على الأرقام المشبوهة",
-          "وعود بجوائز وهمية + روابط مختصرة ونطاقات مشبوهة + استعجال وتهديد بإغلاق الحساب"
+          "تغيير كلمة المرور + تأمين البريد المرتبط + عدم الرد على الأرقام المشبوهة"
         ],
-        correct: 3, // الخيار الرابع (د)
-        explanation: "علامات الخطر الأربع في الحملة هي: وعود بجوائز وأرباح وهمية، روابط مختصرة ونطاقات مشبوهة، طلب رمز التحقق السري، والاستعجال والتهديد."
+        correct: 0,
+        explanation: "الجمع بين الاستعجال، الجوائز الوهمية، والروابط المختصرة من أوضح علامات رسائل الاحتيال."
       },
       {
-        q: "لتحصين حسابك قبل وقوع أي محاولة اختراق، أي مجموعة تمثّل القواعد الثلاث لحماية الحساب كما وردت في الحملة؟",
+        q: "4. ما القواعد الثلاث لحماية الحساب قبل وقوع الاختراق كما وردت في عرض الحملة؟",
         options: [
-          "توقف قبل الضغط وتحقق من الرابط والمرسل + تفعيل المصادقة الثنائية + كلمة مرور قوية وفريدة لكل حساب",
-          "حذف المحادثات المشبوهة + الاتصال بالبنك + مشاركة رمز التحقق مع الدعم",
-          "فتح الرابط للتأكد منه + استخدام كلمة مرور واحدة سهلة التذكر + إغلاق الهاتف",
-          "تجاهل تحديث التطبيقات + الرد على المكالمات المجهولة + حفظ كلمة المرور في رسالة"
+          "حذف المحادثات، الاتصال بالبنك، ومشاركة رمز التحقق",
+          "فتح الرابط للتأكد منه، استخدام كلمة مرور واحدة، وإغلاق الهاتف",
+          "تجاهل تحديث التطبيقات، الرد على المكالمات المجهولة، وحفظ كلمة المرور في رسالة",
+          "توقف قبل الضغط وتحقق من الرابط والمرسل + تفعيل المصادقة الثنائية + كلمة مرور قوية وفريدة لكل حساب"
         ],
-        correct: 0, // الخيار الأول (أ)
-        explanation: "القواعد الثلاث الأساسية هي: التوقف قبل الضغط والتحقق، تفعيل المصادقة الثنائية كقفل إضافي، واستخدام كلمة مرور طويلة وفريدة لكل حساب."
+        correct: 3,
+        explanation: "الوقاية تبدأ بالتحقق قبل الضغط، تفعيل المصادقة الثنائية، واعتماد كلمة مرور قوية ومختلفة لكل حساب."
       },
       {
-        q: "تلقّيت مكالمة أو رسالة من جهة مجهولة تطلب منك رمز التحقق السري (OTP) الذي وصلك للتو عبر SMS مع رابط للدخول السريع. ما التصرف الواعي الصحيح؟",
+        q: "5. تلقّيت مكالمة أو رسالة من رقم مشبوه يطلب رمز التحقق السري (OTP) ويضع رابطاً للدخول السريع. ما التصرف الواعي الصحيح؟",
         options: [
           "إعطاء الرمز للمتصل إذا ذكر اسمك الكامل لتأكيد هويتك",
-          "الضغط على الرابط المرفق لإلغاء طلب الرمز يدوياً",
           "تجاهل الرابط وعدم إدخال البيانات، وعدم مشاركة أي رمز تحقق أبداً، والدخول للتطبيق الرسمي مباشرة",
+          "الضغط على الرابط المرفق لإلغاء طلب الرمز يدوياً",
           "إعادة إرسال رمز التحقق في رسالة نصية للتأكد من أنه غير مكرر"
         ],
-        correct: 2, // الخيار الثالث (ج)
-        explanation: "التصرف الواعي يجمع بين تجاهل الروابط، عدم مشاركة رمز التحقق مع أي طرف أبداً، والتوجه للتطبيق الرسمي مباشرة."
+        correct: 1,
+        explanation: "رمز التحقق السري (OTP) خاص بك وحدك، ولا تطلبه أي جهة رسمية موثوقة."
       },
       {
-        q: "لماذا نُشدّد في الحملة على قاعدة 'الدخول للتطبيقات الرسمية مباشرة' بدلاً من الضغط على الروابط الواردة في الرسائل؟",
+        q: "6. لماذا نُشدّد في الحملة على قاعدة 'الدخول للتطبيقات الرسمية مباشرة' بدلاً من الضغط على الروابط الواردة في الرسائل؟",
         options: [
           "لأن التطبيقات الرسمية لا تطلب كلمة مرور عند تسجيل الدخول",
           "لأن الروابط في الرسائل تمنع وصول إشعارات المصادقة الثنائية",
-          "لأن الدخول للتطبيق الرسمي يغني عن الإبلاغ في حال وقوع احتيال",
-          "لأن الروابط المرسلة قد تكون روابط مختصرة أو نطاقات مشبوهة مصممة لسرقة بيانات الدخول"
+          "لأن الروابط المرسلة قد تكون روابط مختصرة أو نطاقات مشبوهة مصممة لسرقة بيانات الدخول",
+          "لأن الدخول للتطبيق الرسمي يغني عن الإبلاغ في حال وقوع احتيال"
         ],
-        correct: 3, // الخيار الرابع (د)
-        explanation: "الدخول المباشر عبر التطبيق أو الموقع الرسمي يقطع الطريق على صفحات التصيد والنطاقات المزيفة."
+        correct: 2,
+        explanation: "الدخول المباشر للتطبيق أو الموقع الرسمي يقطع الطريق على صفحات التصيد المزيفة."
       },
       {
-        q: "في حال تعرّض شخص للاحتيال الإلكتروني بالفعل، ما الترتيب الصحيح لخطة التصرف الفوري الواردة في الحملة؟",
+        q: "7. في حال تعرّض شخص للاحتيال الإلكتروني بالفعل، ما الترتيب الصحيح لخطة التصرف الفوري الواردة في الحملة؟",
         options: [
-          "الإبلاغ الرسمي لوحدة الجرائم الإلكترونية ← حذف المحادثات ← تغيير كلمة المرور ← الاتصال بالبنك",
           "تغيير كلمة المرور وتأمين البريد والحسابات المرتبطة فوراً ← تجميد بطاقات الدفع والاتصال بالبنك ← توثيق الأدلة وحفظ الروابط وعدم حذف المحادثات ← الإبلاغ الرسمي لوحدة الجرائم الإلكترونية",
+          "الإبلاغ الرسمي لوحدة الجرائم الإلكترونية ← حذف المحادثات ← تغيير كلمة المرور ← الاتصال بالبنك",
           "تجميد بطاقات الدفع ← حذف جميع الرسائل والروابط من الهاتف ← انتظار تواصل المخترق",
           "مشاركة الرابط مع الأصدقاء لتحذيرهم ← إغلاق البريد الإلكتروني نهائياً ← تجاهل الإبلاغ الرسمي"
         ],
-        correct: 1, // الخيار الثاني (ب)
-        explanation: "نبدأ باحتواء الحسابات وكلمات المرور والبريد المرتبط، ثم حماية البطاقات البنكية، ثم حفظ الأدلة دون حذفها، وأخيراً التوجه لوحدة الجرائم الإلكترونية."
-      }
-    ];
-
-    // حالة الشخصية والصوت
-    const avatarState = {
-      gender: "male",
-      eyes: "normal",
-      skin: "#f3c6a5",
-      hair: "#1f1f1f",
-      shirt: "#2a7b88",
-      mood: "neutral"
-    };
-
-    let audioCtx = null;
-    function unlockAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
-
-    function playTone(type) {
-      unlockAudio();
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      const now = audioCtx.currentTime;
-
-      if (type === "click") {
-        osc.frequency.setValueAtTime(520, now);
-        gain.gain.setValueAtTime(0.08, now);
-        osc.start(now);
-        osc.stop(now + 0.06);
-      } else if (type === "correct") {
-        osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(659.25, now + 0.09);
-        gain.gain.setValueAtTime(0.12, now);
-        osc.start(now);
-        osc.stop(now + 0.22);
-      } else if (type === "wrong") {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.setValueAtTime(165, now + 0.12);
-        gain.gain.setValueAtTime(0.1, now);
-        osc.start(now);
-        osc.stop(now + 0.26);
-      }
-    }
-
-    // رسم الشخصية 2D بدون ظلال ومع الحفاظ على شكل الشعر الأصلي
-    function renderAvatarSVG(mood = "neutral") {
-      const { gender, eyes, skin, hair, shirt } = avatarState;
-      const eyeRadius = eyes === "wide" ? 4.3 : 3.1;
-
-      const hairBack = gender === "female"
-        ? `<path d="M36 52 Q32 95 42 112 L88 112 Q98 95 94 52 Z" fill="${hair}" />`
-        : "";
-
-      const hairFront = gender === "female"
-        ? `<path d="M38 54 C38 26, 92 26, 92 54 C84 40, 46 40, 38 54 Z" fill="${hair}" />`
-        : `<path d="M39 52 C39 24, 91 24, 91 52 C85 38, 72 34, 65 36 C56 34, 45 39, 39 52 Z" fill="${hair}" />`;
-
-      let mouthPath = `<path d="M56 76 Q65 81 74 76" stroke="#3b2316" stroke-width="2.6" fill="none" stroke-linecap="round" />`;
-      if (mood === "happy") {
-        mouthPath = `<path d="M54 74 Q65 86 76 74 Z" fill="#ffffff" stroke="#3b2316" stroke-width="2" />`;
-      } else if (mood === "sad") {
-        mouthPath = `<path d="M55 81 Q65 73 75 81" stroke="#3b2316" stroke-width="2.6" fill="none" stroke-linecap="round" />`;
-      }
-
-      return `
-        <svg class="avatar-svg" viewBox="0 0 130 145" xmlns="http://www.w3.org/2000/svg">
-          ${hairBack}
-          <rect x="57" y="86" width="16" height="16" rx="5" fill="${skin}" />
-          <path d="M30 140 C30 108, 100 108, 100 140 Z" fill="${shirt}" />
-          <circle cx="65" cy="58" r="27" fill="${skin}" />
-          ${hairFront}
-          <circle cx="55" cy="58" r="${eyeRadius}" fill="#1b1b1b" />
-          <circle cx="75" cy="58" r="${eyeRadius}" fill="#1b1b1b" />
-          ${mouthPath}
-        </svg>
-      `;
-    }
-
-    function updateAllAvatars(mood = "neutral") {
-      document.getElementById("previewAvatarContainer").innerHTML = renderAvatarSVG(mood);
-      document.getElementById("quizAvatarContainer").innerHTML = renderAvatarSVG(mood);
-      document.getElementById("resultAvatarContainer").innerHTML = renderAvatarSVG(mood);
-    }
-
-    // ربط أزرار التخصيص
-    function bindCustomizer(containerId, key, isColor = false) {
-      const container = document.getElementById(containerId);
-      container.addEventListener("click", (e) => {
-        const btn = e.target.closest("button");
-        if (!btn) return;
-        playTone("click");
-        container.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        avatarState[key] = btn.dataset.val;
-        updateAllAvatars("neutral");
-      });
-    }
-
-    bindCustomizer("genderOptions", "gender");
-    bindCustomizer("eyeOptions", "eyes");
-    bindCustomizer("skinOptions", "skin", true);
-    bindCustomizer("hairOptions", "hair", true);
-    bindCustomizer("shirtOptions", "shirt", true);
-    updateAllAvatars("neutral");
-
-    // منطق اللعبة
-    let currentIdx = 0;
-    let score = 0;
-    let playerName = "";
-
-    const setupScreen = document.getElementById("setupScreen");
-    const quizScreen = document.getElementById("quizScreen");
-    const resultScreen = document.getElementById("resultScreen");
-
-    function showScreen(screen) {
-      [setupScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
-      screen.classList.add("active");
-    }
-
-    document.getElementById("startBtn").addEventListener("click", () => {
-      unlockAudio();
-      playTone("click");
-      const rawName = document.getElementById("playerName").value.trim();
-      playerName = rawName || "متحدّي الوعي";
-      currentIdx = 0;
-      score = 0;
-      document.getElementById("displayPlayerName").textContent = playerName;
-      document.getElementById("liveScore").textContent = "0";
-      updateAllAvatars("neutral");
-      showScreen(quizScreen);
-      loadQuestion();
-    });
-
-    function loadQuestion() {
-      const item = questions[currentIdx];
-      document.getElementById("questionCounter").textContent = `السؤال ${currentIdx + 1} من ${questions.length}`;
-      document.getElementById("questionText").textContent = item.q;
-      const choicesContainer = document.getElementById("choicesContainer");
-      const feedbackBox = document.getElementById("feedbackBox");
-      const nextBtn = document.getElementById("nextBtn");
-
-      choicesContainer.innerHTML = "";
-      feedbackBox.style.display = "none";
-      nextBtn.style.display = "none";
-      updateAllAvatars("neutral");
-
-      const letters = ["أ", "ب", "ج", "د"];
-      item.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-btn";
-        btn.textContent = `${letters[idx]}) ${optText}`;
-        btn.addEventListener("click", () => handleAnswer(idx, btn));
-        choicesContainer.appendChild(btn);
-      });
-    }
-
-    function handleAnswer(selectedIdx, clickedBtn) {
-      const item = questions[currentIdx];
-      const allBtns = document.querySelectorAll("#choicesContainer .choice-btn");
-      allBtns.forEach(b => b.disabled = true);
-
-      const feedbackBox = document.getElementById("feedbackBox");
-      if (selectedIdx === item.correct) {
-        clickedBtn.classList.add("correct");
-        score += 10;
-        document.getElementById("liveScore").textContent = score;
-        playTone("correct");
-        updateAllAvatars("happy");
-        feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> ${item.explanation}`;
-      } else {
-        clickedBtn.classList.add("wrong");
-        allBtns[item.correct].classList.add("correct");
-        playTone("wrong");
-        updateAllAvatars("sad");
-        feedbackBox.innerHTML = `<strong>انتبه للفخ!</strong> ${item.explanation}`;
-      }
-
-      feedbackBox.style.display = "block";
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.textContent = currentIdx === questions.length - 1 ? "عرض النتيجة ولوحة الصدارة" : "السؤال التالي";
-      nextBtn.style.display = "block";
-    }
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      playTone("click");
-      currentIdx++;
-      if (currentIdx < questions.length) {
-        loadQuestion();
-      } else {
-        finishQuiz();
-      }
-    });
-
-    function saveScore(name, pts) {
-      if (scoresRef) {
-        push(scoresRef, { name, score: pts, ts: Date.now() });
-      } else {
-        const local = JSON.parse(localStorage.getItem("cyber_scores_fallback") || "[]");
-        local.push({ name, score: pts, ts: Date.now() });
-        localStorage.setItem("cyber_scores_fallback", JSON.stringify(local));
-        renderLeaderboard(local);
-      }
-    }
-
-    function renderLeaderboard(entries) {
-      const listEl = document.getElementById("leaderboardList");
-      if (!entries || entries.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; color:#9ad1d4; font-size:0.88rem;">لا توجد نتائج مسجلة بعد</div>`;
-        return;
-      }
-      const top3 = [...entries].sort((a, b) => b.score - a.score).slice(0, 3);
-      const medals = ["🥇", "🥈", "🥉"];
-      listEl.innerHTML = top3.map((entry, i) => `
-        <div class="leader-item">
-          <span>${medals[i]} <strong>${entry.name}</strong></span>
-          <span style="color:#f4d58d; font-weight:800;">${entry.score} / 60</span>
-        </div>
-      `).join("");
-    }
-
-    if (scoresRef) {
-      onValue(scoresRef, (snapshot) => {
-        const val = snapshot.val();
-        const arr = val ? Object.values(val) : [];
-        renderLeaderboard(arr);
-      });
-    }
-
-    function finishQuiz() {
-      showScreen(resultScreen);
-      const maxScore = questions.length * 10;
-      document.getElementById("resultTitle").textContent = `أحسنت يا ${playerName}!`;
-      document.getElementById("finalScoreText").textContent = `${score} / ${maxScore}`;
-
-      if (score >= 50) {
-        updateAllAvatars("happy");
-        document.getElementById("resultAdvice").textContent = "وعيك الرقمي عالٍ جداً! أنت تميّز الفخاخ الإلكترونية بذكاء.";
-      } else if (score >= 30) {
-        updateAllAvatars("neutral");
-        document.getElementById("resultAdvice").textContent = "مستوى جيد، راجع علامات الخطر والقواعد الثلاث لتكون أكثر أماناً.";
-      } else {
-        updateAllAvatars("sad");
-        document.getElementById("resultAdvice").textContent = "انتبه! الروابط المختصرة وطلب رمز التحقق فخاخ شائعة، تذكّر دائماً: كلمة المرور قفلك.";
-      }
-
-      saveScore(playerName, score);
-    }
-
-    document.getElementById("replayBtn").addEventListener("click", () => {
-      playTone("click");
-      showScreen(setupScreen);
-    });
-
-    // تفعيل وضع الأدمن عبر الرابط (?admin=1 أو ?mode=admin)
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("admin") === "1" || params.get("mode") === "admin") {
-      document.getElementById("adminPanel").classList.add("visible");
-    }
-
-    document.getElementById("triggerBreachBtn").addEventListener("click", () => {
-      playTone("wrong");
-      document.getElementById("breachOverlay").classList.add("active");
-    });
-
-    document.getElementById("closeBreachBtn").addEventListener("click", () => {
-      document.getElementById("breachOverlay").classList.remove("active");
-    });
-
-    document.getElementById("resetBoardBtn").addEventListener("click", () => {
-      if (scoresRef) {
-        remove(scoresRef);
-      }
-      localStorage.removeItem("cyber_scores_fallback");
-      renderLeaderboard([]);
-      playTone("click");
-    });
-  </script>
-</body>
-</html>
+        correct: 0,
+        explanation: "نبدأ باحتواء الحسابات والبريد المرتبط، ثم حماية البطاقات البنكية، ثم حفظ الأدلة دون حذفها، وأخيراً الإبلاغ الرسمي."
+      },
+      {
+        q: "8. وصلك رابط يبدو كأنه تابع لجامعة أو بنك، لكن عنوانه هو `birzeit-login-verify.com` بدلاً من النطاق الرسمي. ما المشكلة هنا؟",
+        options: [
+          "الرابط آمن تماماً لأن اسم المؤسسة مكتوب في بدايته",
+          "الرابط رسمي لكنه مخصص للهواتف فقط",
+          "الرابط مشفر تلقائياً ولا يمكن استخدامه في التصيد",
+          "هذا نطاق خارجي يحاكي الاسم الرسمي لخداع المستخدم وسرقة بياناته"
+        ],
+        correct: 3,
+        explanation: "المحتالون يضعون أسماء مؤسسات معروفة داخل نطاقات جديدة لخداع الضحية."
+      },
+      {
+        q: "9. شخص يستخدم كلمة مرور قوية جداً مثل `P@lestine#2026!9` لكنه يستخدمها نفسها في البريد الإلكتروني وإنستغرام وحساب الجامعة. ما الخطر الأكبر؟",
+        options: [
+          "كلمة المرور قصيرة جداً وسهلة التخمين",
+          "تسريب بيانات موقع واحد قد يفتح بقية الحسابات المرتبطة بنفس كلمة المرور",
+          "الرموز الخاصة تمنع عمل المصادقة الثنائية",
+          "لا يوجد أي خطر ما دامت كلمة المرور تحتوي على أرقام ورموز"
+        ],
+        correct: 1,
+        explanation: "تكرار كلمة المرور يجعل اختراق منصة واحدة كافياً للوصول إلى بقية حساباتك."
+      },
+      {
+        q: "10. فعّلت المصادقة الثنائية (2FA)، ثم أدخلت اسم المستخدم وكلمة المرور ورمز التحقق داخل صفحة مزيفة وصلتك من حساب صديق مخترق. لماذا نجح الاختراق؟",
+        options: [
+          "لأن المصادقة الثنائية لا تعمل على الهواتف الذكية",
+          "لأن رسائل الأصدقاء لا تخضع للحماية الأمنية",
+          "لأنك أدخلت رمز التحقق يدوياً في صفحة التصيد فنقله المهاجم فوراً للجلسة الحقيقية",
+          "لأن كلمات المرور الطويلة تعطل رمز التحقق"
+        ],
+        correct: 2,
+        explanation: "المصادقة الثنائية تحميك من التخمين، لكن إدخال الرمز في موقع مزيف يسلّم الجلسة للمهاجم."
+      },
+      {
+        q: "11. ما المقصود بـ 'الهندسة الاجتماعية' (Social Engineering) في الهجمات الرقمية؟",
+        options: [
+          "التلاعب النفسي بالضحية عبر الخوف أو الطمع أو الاستعجال لدفعها لتسليم بياناتها طوعاً",
+          "برمجة تطبيقات التواصل الاجتماعي لحماية الخصوصية",
+          "تحديث أنظمة التشغيل تلقائياً لإغلاق الثغرات",
+          "تشفير المحادثات بين طرفين لمنع التجسس"
+        ],
+        correct: 0,
+        explanation: "الهندسة الاجتماعية تستهدف ثقة الإنسان وعواطفه بدلاً من اختراق الأجهزة تقنياً."
+      },
+      {
+        q: "12. عند اتصالك بشبكة Wi-Fi عامة ومفتوحة في مقهى أو مكان عام، ما التصرف الأكثر أماناً؟",
+        options: [
+          "إجراء التحويلات البنكية وتغيير كلمات المرور بسرعة قبل انقطاع الشبكة",
+          "إيقاف قفل الشاشة لتسهيل الاتصال التلقائي بالشبكة",
+          "مشاركة رمز التحقق عبر الشبكة العامة لتأكيد الهوية",
+          "تجنب المعاملات المالية أو إدخال بيانات حساسة على الشبكات العامة غير الموثوقة"
+        ],
+        correct: 3,
+        explanation: "الشبكات العامة قد تكون عرضة للتنصت أو هجمات الوسيط، لذا يجب تجنب العمليات الحساسة عليها."
+      },
+      {
+        q: "13. لماذا يُنصح بعدم حذف المحادثات أو الروابط عند التعرض للاحتيال أو الابتزاز الإلكتروني؟",
+        options: [
+          "لأن حذفها يغلق الحساب تلقائياً",
+          "لأنها تمثّل أدلة رقمية ضرورية تساعد وحدة الجرائم الإلكترونية في تتبع الجاني",
+          "لأن الهاتف لا يسمح بحذف الروابط المختصرة",
+          "لأن بقاء الرسالة يمنع المخترق من تغيير كلمة المرور"
+        ],
+        correct: 1,
