@@ -13,7 +13,7 @@
     }
 
     body {
-      background: linear-gradient(135deg, #0f292e 0%, #173f47 50%, #1e4e58 100%);
+      background: linear-gradient(135deg, #0b2024 0%, #14373e 50%, #1c4c56 100%);
       color: #f4f7f6;
       min-height: 100vh;
       display: flex;
@@ -25,10 +25,11 @@
     .app-container {
       width: 100%;
       max-width: 580px;
-      background: #133137;
+      background: #122e34;
       border: 2px solid #2b636e;
       border-radius: 20px;
       padding: 20px;
+      position: relative;
     }
 
     .campaign-header {
@@ -37,18 +38,33 @@
       padding-bottom: 12px;
       border-bottom: 1px solid #285a64;
       user-select: none;
+      position: relative;
+    }
+
+    .music-toggle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: #0d2327;
+      border: 1px solid #357380;
+      color: #f4d58d;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     .campaign-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #f4d58d;
       margin-bottom: 6px;
       cursor: pointer;
+      padding: 0 36px;
     }
 
     .campaign-hashtag {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #9ad1d4;
       direction: ltr;
       display: inline-block;
@@ -67,7 +83,7 @@
       flex-direction: column;
       align-items: center;
       margin: 8px 0 16px;
-      background: #0e2429;
+      background: #0d2226;
       border-radius: 16px;
       padding: 14px;
       border: 1px solid #24525c;
@@ -114,7 +130,7 @@
     }
 
     .option-box {
-      background: #0e2429;
+      background: #0d2226;
       padding: 10px;
       border-radius: 12px;
       border: 1px solid #234e57;
@@ -186,7 +202,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
-      background: #0e2429;
+      background: #0d2226;
       padding: 10px 14px;
       border-radius: 12px;
       font-size: 0.9rem;
@@ -220,8 +236,19 @@
       transition: width 0.25s ease;
     }
 
+    .q-badge {
+      display: inline-block;
+      background: #1e4e58;
+      color: #f4d58d;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
     .question-card {
-      background: #0e2429;
+      background: #0d2226;
       border: 1px solid #285a64;
       border-radius: 16px;
       padding: 16px;
@@ -229,10 +256,10 @@
     }
 
     .question-text {
-      font-size: 1rem;
-      line-height: 1.65;
+      font-size: 1.02rem;
+      line-height: 1.6;
       color: #ffffff;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .choices-list {
@@ -249,8 +276,8 @@
       border: 1.5px solid #2e6773;
       background: #173c44;
       color: #f4f7f6;
-      font-size: 0.93rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      line-height: 1.45;
       cursor: pointer;
     }
 
@@ -273,10 +300,10 @@
 
     .feedback-box {
       margin-top: 12px;
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 10px;
       font-size: 0.88rem;
-      line-height: 1.55;
+      line-height: 1.5;
       background: #0b1e22;
       border-right: 4px solid #f4d58d;
       display: none;
@@ -284,7 +311,7 @@
 
     .score-banner {
       text-align: center;
-      background: #0e2429;
+      background: #0d2226;
       padding: 16px;
       border-radius: 16px;
       margin-bottom: 16px;
@@ -299,11 +326,13 @@
     }
 
     .leaderboard-box {
-      background: #0e2429;
+      background: #0d2226;
       border-radius: 16px;
       padding: 14px;
       border: 1px solid #285a64;
       margin-bottom: 14px;
+      max-height: 290px;
+      overflow-y: auto;
     }
 
     .leaderboard-title {
@@ -312,6 +341,19 @@
       color: #f4d58d;
       margin-bottom: 10px;
       text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .refresh-btn {
+      background: #173c44;
+      color: #9ad1d4;
+      border: 1px solid #2e6773;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
 
     .leader-item {
@@ -323,6 +365,11 @@
       border-radius: 10px;
       margin-bottom: 8px;
       font-size: 0.92rem;
+    }
+
+    .leader-item.me {
+      border: 1.5px solid #f4d58d;
+      background: #1c464f;
     }
 
     .admin-panel {
@@ -360,44 +407,128 @@
       cursor: pointer;
     }
 
+    /* شاشة الاختراق الواقعية */
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 0, 0, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.95); }
+    }
+
     .breach-overlay {
       position: fixed;
       inset: 0;
-      background: #090d0e;
-      color: #ff3b3b;
+      background: #050505;
+      color: #ff2a2a;
       z-index: 9999;
       display: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      text-align: center;
-      padding: 24px;
+      padding: 20px;
+      overflow: hidden;
+      font-family: 'Courier New', Courier, monospace;
     }
 
     .breach-overlay.active {
       display: flex;
     }
 
-    .breach-code {
-      font-family: monospace;
-      color: #22c55e;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
+    .breach-scanline {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 70, 0.04) 0px,
+        rgba(0, 255, 70, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    .breach-box {
+      width: 100%;
+      max-width: 520px;
+      background: #0b0202;
+      border: 2px solid #ff1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+      animation: pulseRed 1.2s infinite;
+      text-align: center;
+    }
+
+    .breach-skull {
+      font-size: 3.2rem;
+      margin-bottom: 6px;
+      animation: glitch 0.35s infinite;
     }
 
     .breach-title {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
-      margin-bottom: 12px;
-      color: #ff4444;
+      color: #ff2a2a;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      animation: glitch 0.5s infinite;
     }
 
-    .breach-desc {
-      max-width: 480px;
-      color: #f3f4f6;
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 20px;
+    .breach-sub {
+      color: #ffffff;
+      background: #b91c1c;
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+
+    .terminal-log {
+      background: #030a04;
+      border: 1px solid #166534;
+      color: #22c55e;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      text-align: left;
+      direction: ltr;
+      padding: 12px;
+      border-radius: 6px;
+      height: 155px;
+      overflow-y: auto;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .breach-warning {
+      color: #fca5a5;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .secret-close-btn {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      color: #2a2a2a;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 10000;
     }
   </style>
 </head>
@@ -405,10 +536,12 @@
 
   <div class="app-container">
     <div class="campaign-header">
+      <button type="button" id="musicToggleBtn" class="music-toggle" title="تشغيل/كتم الموسيقى">🔊</button>
       <div id="campaignTitle" class="campaign-title">كلمة المرور قفلك... والرابط المشبوه فخك</div>
       <div class="campaign-hashtag">#كلمة_المرور_قفلك_والرابط_المشبوه_فخك</div>
     </div>
 
+    <!-- شاشة الإعداد -->
     <div id="setupScreen" class="screen active">
       <div class="avatar-stage">
         <div id="previewAvatarContainer"></div>
@@ -468,6 +601,7 @@
       <button type="button" id="startBtn" class="primary-btn">ابدأ التحدي (15 سؤالاً)</button>
     </div>
 
+    <!-- شاشة الأسئلة -->
     <div id="quizScreen" class="screen">
       <div class="quiz-top-bar">
         <div class="mini-avatar-wrap">
@@ -485,6 +619,7 @@
       </div>
 
       <div class="question-card">
+        <div id="qBadge" class="q-badge">تحدي سريع</div>
         <div id="questionText" class="question-text"></div>
       </div>
 
@@ -493,6 +628,7 @@
       <button type="button" id="nextBtn" class="primary-btn" style="display:none; margin-top:12px;">السؤال التالي</button>
     </div>
 
+    <!-- شاشة النتائج -->
     <div id="resultScreen" class="screen">
       <div class="score-banner">
         <div id="resultAvatarContainer" style="display:flex; justify-content:center; margin-bottom:8px;"></div>
@@ -502,199 +638,162 @@
       </div>
 
       <div class="leaderboard-box">
-        <div class="leaderboard-title">أعلى 3 نتائج في التحدي</div>
+        <div class="leaderboard-title">
+          <span>🏆 لوحة الصدارة المباشرة</span>
+          <button type="button" id="refreshBoardBtn" class="refresh-btn">تحديث ↻</button>
+        </div>
         <div id="leaderboardList">جاري تحميل النتائج...</div>
       </div>
 
       <button type="button" id="replayBtn" class="primary-btn">إعادة المحاولة</button>
     </div>
 
+    <!-- لوحة الأدمن -->
     <div id="adminPanel" class="admin-panel">
-      <div style="font-size:0.85rem; color:#fca5a5; font-weight:700;">لوحة تحكم العرض (Admin Mode)</div>
-      <button type="button" id="triggerBreachBtn" class="danger-btn">تفعيل شاشة محاكاة الاختراق التوعوية</button>
+      <div style="font-size:0.85rem; color:#fca5a5; font-weight:700;">لوحة تحكم العرض (Admin)</div>
+      <button type="button" id="triggerBreachBtn" class="danger-btn">⚠️ تفعيل شاشة الاختراق الآن</button>
       <button type="button" id="resetBoardBtn" class="secondary-btn">تصفير لوحة الصدارة</button>
     </div>
   </div>
 
+  <!-- شاشة الاختراق الواقعية -->
   <div id="breachOverlay" class="breach-overlay">
-    <div class="breach-code">[SIMULATION ALERT // SYSTEM OVERRIDE DETECTED]</div>
-    <div class="breach-title">⚠️ تم اختراق لوحة النتائج (محاكاة توعوية)</div>
-    <div class="breach-desc">
-      هذه محاكاة آمنة ضمن عرض حملتنا لتوضيح كيف يمكن لثغرة واحدة أو رابط مشبوه أن يسمح للمهاجم بالتحكم في البيانات وتغييرها خلال ثوانٍ.<br><br>
-      <strong>تذكّر دائماً: كلمة المرور قفلك... والرابط المشبوه فخك.</strong>
+    <div class="breach-scanline"></div>
+    <div class="breach-box">
+      <div class="breach-skull">☠️</div>
+      <div class="breach-title">تم اختراق النظام!</div>
+      <div class="breach-sub">CRITICAL ERROR // UNAUTHORIZED ROOT ACCESS</div>
+      <div id="terminalLog" class="terminal-log"></div>
+      <div class="breach-warning">
+        تم سحب بيانات الجلسة وتشفير قاعدة بيانات اللاعبين بنجاح.<br>
+        جهازك الآن تحت السيطرة الكاملة...
+      </div>
     </div>
-    <button type="button" id="closeBreachBtn" class="primary-btn" style="max-width:260px;">إغلاق المحاكاة والعودة</button>
+    <!-- زر إغلاق مخفي وصغير جداً في الزاوية اليسرى السفلية للعرض -->
+    <button type="button" id="closeBreachBtn" class="secret-close-btn" aria-label="close">×</button>
   </div>
 
   <script>
+    // =========================================================================
+    // رابط قاعدة بيانات Firebase Realtime Database لإظهار كل اللاعبين مباشرة
+    // ضع رابط مشروعك بين علامتي التنصيص (مثال: "https://my-quiz-default-rtdb.firebaseio.com")
+    // =========================================================================
+    const FIREBASE_DB_URL = "";
+
+    // =========================================================================
+    // 15 سؤالاً قصيراً ومتنوع الأنماط (مواقف، كشف روابط، صح/خطأ، إحصائيات)
+    // =========================================================================
     const questions = [
       {
-        q: "1. بحسب بيانات الواقع الرقمي في فلسطين لعام 2025 (وحدة الجرائم الإلكترونية - الشرطة الفلسطينية)، سُجّلت 5,273 جريمة إلكترونية ونسبة حل 79.5%. ما الدلالة الأدق لهذين الرقمين؟",
-        options: [
-          "أن نسبة الحل المرتفعة تغني المستخدم عن الحذر عند التعامل مع الروابط",
-          "أن حجم الجرائم المسجلة مرتفع ويستوجب الوقاية المسبقة، مع وجود متابعة وجهود حل تعزّز أهمية التوعية والإبلاغ",
-          "أن الجرائم الإلكترونية تحدث فقط عبر أجهزة الحاسوب المكتبية",
-          "أن القضايا المحلولة هي فقط الحالات التي لم يُستخدم فيها رمز تحقق"
-        ],
-        correct: 1,
-        explanation: "ارتفاع العدد المسجل يؤكد الحاجة للوقاية المسبقة، ونسبة الحل 79.5% تبيّن أهمية الإبلاغ الرسمي."
-      },
-      {
-        q: "2. ما أبرز أنماط الجرائم الإلكترونية انتشاراً في الواقع الفلسطيني كما ورد في الحملة؟",
-        options: [
-          "تلف البطاريات، بطء الإنترنت، وتعطل الشاشات",
-          "نسيان كلمات المرور، حذف التطبيقات، وتحديث النظام",
-          "الاحتيال المالي، الابتزاز، التشهير، وانتحال الصفة",
-          "إغلاق الحسابات القديمة، تغيير أسماء المستخدمين، وحظر الإعلانات"
-        ],
-        correct: 2,
-        explanation: "الاحتيال، الابتزاز، التشهير، وانتحال الصفة هي أبرز الأنماط المنتشرة، وغالباً ما تبدأ برابط أو رسالة خداع."
-      },
-      {
-        q: "3. وصلتك رسالة مستعجلة تهدد بإغلاق حسابك خلال ساعات، وتحتوي على رابط مختصر وتعدك بجائزة مالية. أي مجموعة تمثّل علامات الخطر الواردة في العرض؟",
-        options: [
-          "وعود بجوائز وهمية + روابط مختصرة ونطاقات مشبوهة + استعجال وتهديد بإغلاق الحساب",
-          "تفعيل المصادقة الثنائية + كلمة مرور طويلة + الدخول للتطبيق الرسمي",
-          "توثيق الأدلة + حفظ الروابط + تجميد بطاقات الدفع",
-          "تغيير كلمة المرور + تأمين البريد المرتبط + عدم الرد على الأرقام المشبوهة"
-        ],
+        type: "إحصائية فلسطين",
+        q: "كم جريمة إلكترونية سُجّلت في فلسطين عام 2025؟",
+        options: ["5,273 جريمة", "1,200 جريمة", "15,000 جريمة", "450 جريمة"],
         correct: 0,
-        explanation: "الجمع بين الاستعجال، الجوائز الوهمية، والروابط المختصرة من أوضح علامات رسائل الاحتيال."
+        explanation: "سجّلت الشرطة الفلسطينية 5,273 جريمة إلكترونية بنسبة حل 79.5%."
       },
       {
-        q: "4. ما القواعد الثلاث لحماية الحساب قبل وقوع الاختراق كما وردت في عرض الحملة؟",
-        options: [
-          "حذف المحادثات، الاتصال بالبنك، ومشاركة رمز التحقق",
-          "فتح الرابط للتأكد منه، استخدام كلمة مرور واحدة، وإغلاق الهاتف",
-          "تجاهل تحديث التطبيقات، الرد على المكالمات المجهولة، وحفظ كلمة المرور في رسالة",
-          "توقف قبل الضغط وتحقق من الرابط والمرسل + تفعيل المصادقة الثنائية + كلمة مرور قوية وفريدة لكل حساب"
-        ],
-        correct: 3,
-        explanation: "الوقاية تبدأ بالتحقق قبل الضغط، تفعيل المصادقة الثنائية، واعتماد كلمة مرور قوية ومختلفة لكل حساب."
-      },
-      {
-        q: "5. تلقّيت مكالمة أو رسالة من رقم مشبوه يطلب رمز التحقق السري (OTP) ويضع رابطاً للدخول السريع. ما التصرف الواعي الصحيح؟",
-        options: [
-          "إعطاء الرمز للمتصل إذا ذكر اسمك الكامل لتأكيد هويتك",
-          "تجاهل الرابط وعدم إدخال البيانات، وعدم مشاركة أي رمز تحقق أبداً، والدخول للتطبيق الرسمي مباشرة",
-          "الضغط على الرابط المرفق لإلغاء طلب الرمز يدوياً",
-          "إعادة إرسال رمز التحقق في رسالة نصية للتأكد من أنه غير مكرر"
-        ],
-        correct: 1,
-        explanation: "رمز التحقق السري (OTP) خاص بك وحدك، ولا تطلبه أي جهة رسمية موثوقة."
-      },
-      {
-        q: "6. لماذا نُشدّد في الحملة على قاعدة 'الدخول للتطبيقات الرسمية مباشرة' بدلاً من الضغط على الروابط الواردة في الرسائل؟",
-        options: [
-          "لأن التطبيقات الرسمية لا تطلب كلمة مرور عند تسجيل الدخول",
-          "لأن الروابط في الرسائل تمنع وصول إشعارات المصادقة الثنائية",
-          "لأن الروابط المرسلة قد تكون روابط مختصرة أو نطاقات مشبوهة مصممة لسرقة بيانات الدخول",
-          "لأن الدخول للتطبيق الرسمي يغني عن الإبلاغ في حال وقوع احتيال"
-        ],
-        correct: 2,
-        explanation: "الدخول المباشر للتطبيق أو الموقع الرسمي يقطع الطريق على صفحات التصيد المزيفة."
-      },
-      {
-        q: "7. في حال تعرّض شخص للاحتيال الإلكتروني بالفعل، ما الترتيب الصحيح لخطة التصرف الفوري الواردة في الحملة؟",
-        options: [
-          "تغيير كلمة المرور وتأمين البريد والحسابات المرتبطة فوراً ← تجميد بطاقات الدفع والاتصال بالبنك ← توثيق الأدلة وحفظ الروابط وعدم حذف المحادثات ← الإبلاغ الرسمي لوحدة الجرائم الإلكترونية",
-          "الإبلاغ الرسمي لوحدة الجرائم الإلكترونية ← حذف المحادثات ← تغيير كلمة المرور ← الاتصال بالبنك",
-          "تجميد بطاقات الدفع ← حذف جميع الرسائل والروابط من الهاتف ← انتظار تواصل المخترق",
-          "مشاركة الرابط مع الأصدقاء لتحذيرهم ← إغلاق البريد الإلكتروني نهائياً ← تجاهل الإبلاغ الرسمي"
-        ],
+        type: "كشف الرابط المزيف",
+        q: "أي رابط من التالي هو رابط فخ ومزيّف؟",
+        options: ["birzeit-ritaj-login.com", "ritaj.birzeit.edu", "bop.ps", "instagram.com"],
         correct: 0,
-        explanation: "نبدأ باحتواء الحسابات والبريد المرتبط، ثم حماية البطاقات البنكية، ثم حفظ الأدلة دون حذفها، وأخيراً الإبلاغ الرسمي."
+        explanation: "النطاق الرسمي لجامعة بيرزيت ينتهي بـ birzeit.edu وليس .com."
       },
       {
-        q: "8. وصلك رابط يبدو كأنه تابع لجامعة أو بنك، لكن عنوانه هو birzeit-login-verify.com بدلاً من النطاق الرسمي. ما المشكلة هنا؟",
-        options: [
-          "الرابط آمن تماماً لأن اسم المؤسسة مكتوب في بدايته",
-          "الرابط رسمي لكنه مخصص للهواتف فقط",
-          "الرابط مشفر تلقائياً ولا يمكن استخدامه في التصيد",
-          "هذا نطاق خارجي يحاكي الاسم الرسمي لخداع المستخدم وسرقة بياناته"
-        ],
-        correct: 3,
-        explanation: "المحتالون يضعون أسماء مؤسسات معروفة داخل نطاقات جديدة لخداع الضحية."
-      },
-      {
-        q: "9. شخص يستخدم كلمة مرور قوية جداً مثل P@lestine#2026!9 لكنه يستخدمها نفسها في البريد الإلكتروني وإنستغرام وحساب الجامعة. ما الخطر الأكبر؟",
-        options: [
-          "كلمة المرور قصيرة جداً وسهلة التخمين",
-          "تسريب بيانات موقع واحد قد يفتح بقية الحسابات المرتبطة بنفس كلمة المرور",
-          "الرموز الخاصة تمنع عمل المصادقة الثنائية",
-          "لا يوجد أي خطر ما دامت كلمة المرور تحتوي على أرقام ورموز"
-        ],
-        correct: 1,
-        explanation: "تكرار كلمة المرور يجعل اختراق منصة واحدة كافياً للوصول إلى بقية حساباتك."
-      },
-      {
-        q: "10. فعّلت المصادقة الثنائية (2FA)، ثم أدخلت اسم المستخدم وكلمة المرور ورمز التحقق داخل صفحة مزيفة وصلتك من حساب صديق مخترق. لماذا نجح الاختراق؟",
-        options: [
-          "لأن المصادقة الثنائية لا تعمل على الهواتف الذكية",
-          "لأن رسائل الأصدقاء لا تخضع للحماية الأمنية",
-          "لأنك أدخلت رمز التحقق يدوياً في صفحة التصيد فنقله المهاجم فوراً للجلسة الحقيقية",
-          "لأن كلمات المرور الطويلة تعطل رمز التحقق"
-        ],
-        correct: 2,
-        explanation: "المصادقة الثنائية تحميك من التخمين، لكن إدخال الرمز في موقع مزيف يسلّم الجلسة للمهاجم."
-      },
-      {
-        q: "11. ما المقصود بـ 'الهندسة الاجتماعية' (Social Engineering) في الهجمات الرقمية؟",
-        options: [
-          "التلاعب النفسي بالضحية عبر الخوف أو الطمع أو الاستعجال لدفعها لتسليم بياناتها طوعاً",
-          "برمجة تطبيقات التواصل الاجتماعي لحماية الخصوصية",
-          "تحديث أنظمة التشغيل تلقائياً لإغلاق الثغرات",
-          "تشفير المحادثات بين طرفين لمنع التجسس"
-        ],
+        type: "صح أم خطأ",
+        q: "البنك أو الجامعة قد يتصلون بك لطلب رمز التحقق (OTP) لتحديث حسابك.",
+        options: ["خطأ تماماً", "صح إذا كان الرقم رسمياً"],
         correct: 0,
-        explanation: "الهندسة الاجتماعية تستهدف ثقة الإنسان وعواطفه بدلاً من اختراق الأجهزة تقنياً."
+        explanation: "رمز التحقق (OTP) سري خاص بك ولا تطلبه أي جهة رسمية أبداً."
       },
       {
-        q: "12. عند اتصالك بشبكة Wi-Fi عامة ومفتوحة في مقهى أو مكان عام، ما التصرف الأكثر أماناً؟",
-        options: [
-          "إجراء التحويلات البنكية وتغيير كلمات المرور بسرعة قبل انقطاع الشبكة",
-          "إيقاف قفل الشاشة لتسهيل الاتصال التلقائي بالشبكة",
-          "مشاركة رمز التحقق عبر الشبكة العامة لتأكيد الهوية",
-          "تجنب المعاملات المالية أو إدخال بيانات حساسة على الشبكات العامة غير الموثوقة"
-        ],
-        correct: 3,
-        explanation: "الشبكات العامة قد تكون عرضة للتنصت أو هجمات الوسيط، لذا يجب تجنب العمليات الحساسة عليها."
+        type: "موقف سريع",
+        q: "وصلتك رسالة: «ربحت 500$! اضغط الرابط خلال 10 دقائق». شو بتعمل؟",
+        options: ["أتجاهلها وأحذفها فوراً", "أضغط الرابط للتأكد فقط", "أرسلها لأصدقائي", "أدخل رقم هاتفي لأستلم الجائزة"],
+        correct: 0,
+        explanation: "الجوائز الوهمية مع الاستعجال أبرز علامات التصيّد."
       },
       {
-        q: "13. لماذا يُنصح بعدم حذف المحادثات أو الروابط عند التعرض للاحتيال أو الابتزاز الإلكتروني؟",
-        options: [
-          "لأن حذفها يغلق الحساب تلقائياً",
-          "لأنها تمثّل أدلة رقمية ضرورية تساعد وحدة الجرائم الإلكترونية في تتبع الجاني",
-          "لأن الهاتف لا يسمح بحذف الروابط المختصرة",
-          "لأن بقاء الرسالة يمنع المخترق من تغيير كلمة المرور"
-        ],
-        correct: 1,
-        explanation: "توثيق الروابط والرسائل وحفظها خطوة أساسية قبل التوجه للجهات المختصة."
+        type: "أمن الحسابات",
+        q: "ما أقوى حماية إضافية تمنع المخترق حتى لو عرف كلمة مرورك؟",
+        options: ["المصادقة الثنائية (2FA)", "إخفاء صورة البروفايل", "تغيير اسم الحساب", "إغلاق الإشعارات"],
+        correct: 0,
+        explanation: "المصادقة الثنائية تضيف قفلاً ثانياً يمنع الدخول بدون رمزك."
       },
       {
-        q: "14. أي ممارسة مما يلي تزيد من أمان البريد الإلكتروني الأساسي المرتبط ببقية حساباتك؟",
-        options: [
-          "استخدام نفس كلمة مرور مواقع التواصل الاجتماعي لتسهيل التذكر",
-          "حفظ كلمة مرور البريد في ملاحظة عامة أو محادثة",
-          "تخصيص كلمة مرور قوية وفريدة له مع تفعيل المصادقة الثنائية ومراجعة الأجهزة المتصلة",
-          "فتح جميع المرفقات المجهولة للتأكد من محتواها"
-        ],
-        correct: 2,
-        explanation: "البريد الإلكتروني هو مفتاح استعادة أغلب الحسابات، وتأمينه يحمي منظومتك الرقمية كاملة."
+        type: "صح أم خطأ",
+        q: "استخدام نفس كلمة المرور القوية لكل حساباتك (بريد، إنستغرام، جامعة) آمن تماماً.",
+        options: ["خطأ، تسريب موقع واحد يفتحها كلها", "صح، ما دامت تحتوي على رموز وأرقام"],
+        correct: 0,
+        explanation: "يجب تخصيص كلمة مرور فريدة ومختلفة لكل حساب."
       },
       {
-        q: "15. ما الرسالة الجوهرية التي تلخّص خط الدفاع الأول في حملتنا التوعوية؟",
-        options: [
-          "الاعتماد الكامل على الحظ وتجاهل التحديثات الأمنية",
-          "مشاركة رموز التحقق مع الأصدقاء عند الحاجة",
-          "الضغط السريع على الروابط قبل انتهاء المهلة",
-          "وعيك الرقمي هو خط دفاعك الأول: كلمة المرور قفلك... والرابط المشبوه فخك"
-        ],
-        correct: 3,
-        explanation: "الوعي والتحقق قبل أي خطوة هما الأساس لحماية حساباتك ومعلوماتك."
+        type: "ذكاء اصطناعي",
+        q: "كيف صار المحتالون يستغلون الذكاء الاصطناعي اليوم؟",
+        options: ["تزييف الصوت (Deepfake) وكتابة رسائل بلا أخطاء", "تبطيء شحن البطارية", "حذف التطبيقات عن بُعد", "تغيير لون الشاشة"],
+        correct: 0,
+        explanation: "يمكنهم تقليد صوت قريبك لطلب مال أو كتابة رسائل احتيال فصيحة."
+      },
+      {
+        type: "خطة الطوارئ",
+        q: "تعرّضت للاحتيال الإلكتروني، ما أول خطوة فورية؟",
+        options: ["تغيير كلمات المرور وتأمين البريد المرتبط", "حذف جميع المحادثات فوراً", "إغلاق الهاتف لأسبوع", "مراسلة المخترق للتفاوض"],
+        correct: 0,
+        explanation: "أولاً نؤمّن الحسابات والبطاقات، ولا نحذف المحادثات لأنها أدلة."
+      },
+      {
+        type: "كشف الخدعة",
+        q: "انظر للرابط: lnstagram-help.com (يبدأ بحرف L صغير). ما الخدعة؟",
+        options: ["تقليد حرف i بحرف L لخداع العين", "رابط دعم فني رسمي", "رابط مشفر وآمن", "اختصار خاص بالهواتف"],
+        correct: 0,
+        explanation: "تغيير حرف واحد متشابه خدعة شهيرة في روابط التصيّد."
+      },
+      {
+        type: "صح أم خطأ",
+        q: "عند التعرض للابتزاز أو الاحتيال، يجب حذف المحادثات والروابط قبل التبليغ.",
+        options: ["خطأ، يجب حفظها وتوثيقها كأدلة", "صح، لتنظيف الهاتف"],
+        correct: 0,
+        explanation: "توثيق الأدلة والروابط يساعد وحدة الجرائم الإلكترونية في تتبع الجاني."
+      },
+      {
+        type: "شبكات عامة",
+        q: "متصل بـ Wi-Fi مجاني في مقهى، أي تصرف هو الأخطر؟",
+        options: ["الدخول لتطبيق البنك وإجراء تحويل", "قراءة الأخبار", "البحث عن خريطة", "مشاهدة فيديو عام"],
+        correct: 0,
+        explanation: "الشبكات العامة غير موثوقة وقد يتنصّت عليها مهاجمون."
+      },
+      {
+        type: "مصطلح رقمي",
+        q: "ما المقصود بـ «الهندسة الاجتماعية»؟",
+        options: ["خداع الضحية نفسياً بالخوف أو الطمع لتسليم بياناتها", "تصميم تطبيقات التواصل", "تحديث نظام الهاتف", "تشفير الصور"],
+        correct: 0,
+        explanation: "الهندسة الاجتماعية تستهدف الإنسان وثقته لا الأجهزة."
+      },
+      {
+        type: "موقف سريع",
+        q: "وصلك رابط من حساب صديقك المقرّب يطلب التصويت له بكتابة كلمة مرورك!",
+        options: ["حسابه مخترق، أتجاهل الرابط وأحذّره بمكالمة", "أصوّت له فوراً لأنه صديقي", "أرسل له رمز التحقق", "أشارك الرابط مع العائلة"],
+        correct: 0,
+        explanation: "المخترقون يستخدمون حسابات الأصدقاء المسروقة لكسب ثقتك."
+      },
+      {
+        type: "إحصائية فلسطين",
+        q: "كم بلغت نسبة القضايا الإلكترونية المحلولة في فلسطين عام 2025؟",
+        options: ["79.5%", "20%", "10%", "100%"],
+        correct: 0,
+        explanation: "النسبة المرتفعة (79.5%) تشجّع على الإبلاغ الرسمي وعدم الصمت."
+      },
+      {
+        type: "رسالة الحملة",
+        q: "ما القاعدة الذهبية التي تلخّص حملتنا التوعوية؟",
+        options: ["كلمة المرور قفلك... والرابط المشبوه فخك", "اضغط بسرعة قبل انتهاء المهلة", "كلمة مرور واحدة تكفي للجميع", "شارك رمز التحقق مع من تثق به"],
+        correct: 0,
+        explanation: "وعيك الرقمي هو خط دفاعك الأول!"
       }
     ];
 
+    // =========================================================================
+    // الشخصية 2D (شعر البنت كثيف وكيرلي + رقبة قصيرة متصلة بالجسم)
+    // =========================================================================
     const avatarState = {
       gender: "male",
       eyes: "normal",
@@ -707,24 +806,42 @@
       const stateMood = mood || "neutral";
       const { gender, eyes, skin, hair, shirt } = avatarState;
 
-      // الرقبة قصيرة وتدخل داخل الجسم (من y=86 إلى y=108) بينما القميص يبدأ من y=99 بدون أي فراغ
       const shortNeckMarkup = '<rect x="61" y="86" width="18" height="22" fill="' + skin + '" />';
-
-      // الجسم والأكتاف مشبوكين مباشرة بالرقبة عند y=99
       const bodyShirtMarkup = '<path d="M24 155 L24 126 Q24 100 54 99 L86 99 Q116 100 116 126 L116 155 Z" fill="' + shirt + '" />'
         + '<path d="M58 99 Q70 110 82 99 Z" fill="' + skin + '" />'
         + '<path d="M56 99 Q70 112 84 99" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.4" stroke-linecap="round" />';
 
-      // شعر البنت: كثيف ومنسدل
+      // شعر البنت: كثيف جداً وكيرلي (متموّج بحلقات ناعمة حول الرأس والكتفين)
       const femaleHairBack = gender === "female"
-        ? '<path d="M32 54 C24 82, 26 120, 44 132 L96 132 C114 120, 116 82, 108 54 C104 30, 36 30, 32 54 Z" fill="' + hair + '" />'
+        ? '<g fill="' + hair + '">'
+          + '<circle cx="34" cy="48" r="15" />'
+          + '<circle cx="29" cy="68" r="16" />'
+          + '<circle cx="32" cy="88" r="16" />'
+          + '<circle cx="38" cy="108" r="15" />'
+          + '<circle cx="48" cy="120" r="13" />'
+          + '<circle cx="106" cy="48" r="15" />'
+          + '<circle cx="111" cy="68" r="16" />'
+          + '<circle cx="108" cy="88" r="16" />'
+          + '<circle cx="102" cy="108" r="15" />'
+          + '<circle cx="92" cy="120" r="13" />'
+          + '<circle cx="52" cy="30" r="16" />'
+          + '<circle cx="70" cy="25" r="17" />'
+          + '<circle cx="88" cy="30" r="16" />'
+          + '<rect x="36" y="45" width="68" height="75" rx="20" />'
+          + '</g>'
         : "";
 
       const femaleHairFront = gender === "female"
-        ? '<path d="M36 56 C36 22, 104 22, 104 56 C96 41, 80 37, 70 45 C60 37, 44 41, 36 56 Z" fill="' + hair + '" />'
+        ? '<g fill="' + hair + '">'
+          + '<circle cx="44" cy="40" r="10" />'
+          + '<circle cx="58" cy="35" r="10" />'
+          + '<circle cx="72" cy="34" r="10" />'
+          + '<circle cx="86" cy="36" r="10" />'
+          + '<circle cx="97" cy="42" r="9" />'
+          + '</g>'
         : "";
 
-      // شعر الولد: أطول وأكثف ومتصل تماماً بالرأس والجوانب بدون أي فراغ
+      // شعر الولد
       const maleHairBack = gender === "male"
         ? '<path d="M36 58 C34 30, 50 20, 70 20 C90 20, 106 30, 104 58 L102 74 C98 76, 94 74, 94 64 L46 64 C46 74, 42 76, 38 74 Z" fill="' + hair + '" />'
         : "";
@@ -772,7 +889,14 @@
       document.getElementById("resultAvatarContainer").innerHTML = renderAvatarSVG(m);
     }
 
+    // =========================================================================
+    // الصوت والموسيقى الخلفية الحماسية (Web Audio API)
+    // =========================================================================
     let audioCtx = null;
+    let musicEnabled = true;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
     function unlockAudio() {
       try {
         if (!audioCtx) {
@@ -797,26 +921,97 @@
 
         if (type === "click") {
           osc.frequency.setValueAtTime(520, now);
-          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.setValueAtTime(0.07, now);
           osc.start(now);
-          osc.stop(now + 0.06);
+          osc.stop(now + 0.05);
         } else if (type === "correct") {
           osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
           gain.gain.setValueAtTime(0.12, now);
           osc.start(now);
-          osc.stop(now + 0.22);
+          osc.stop(now + 0.28);
         } else if (type === "wrong") {
           osc.type = "sawtooth";
           osc.frequency.setValueAtTime(220, now);
-          osc.frequency.setValueAtTime(165, now + 0.12);
+          osc.frequency.setValueAtTime(140, now + 0.12);
           gain.gain.setValueAtTime(0.1, now);
           osc.start(now);
-          osc.stop(now + 0.26);
+          osc.stop(now + 0.28);
+        } else if (type === "alarm") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.setValueAtTime(420, now + 0.15);
+          osc.frequency.setValueAtTime(680, now + 0.30);
+          gain.gain.setValueAtTime(0.14, now);
+          osc.start(now);
+          osc.stop(now + 0.45);
         }
       } catch (e) {}
     }
 
+    // لحن سايبر حماسي خفيف في الخلفية
+    const bgmBass = [110, 110, 146.83, 110, 164.81, 146.83, 130.81, 98];
+    const bgmLead = [440, 0, 523.25, 587.33, 659.25, 0, 587.33, 523.25];
+
+    function startBGM() {
+      if (bgmTimer || !musicEnabled) return;
+      unlockAudio();
+      bgmTimer = setInterval(function() {
+        if (!musicEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const bassFreq = bgmBass[bgmStep % bgmBass.length];
+          const leadFreq = bgmLead[bgmStep % bgmLead.length];
+
+          const bOsc = audioCtx.createOscillator();
+          const bGain = audioCtx.createGain();
+          bOsc.type = "triangle";
+          bOsc.frequency.setValueAtTime(bassFreq, now);
+          bGain.gain.setValueAtTime(0.045, now);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          bOsc.connect(bGain);
+          bGain.connect(audioCtx.destination);
+          bOsc.start(now);
+          bOsc.stop(now + 0.19);
+
+          if (leadFreq > 0) {
+            const lOsc = audioCtx.createOscillator();
+            const lGain = audioCtx.createGain();
+            lOsc.type = "sine";
+            lOsc.frequency.setValueAtTime(leadFreq, now);
+            lGain.gain.setValueAtTime(0.025, now);
+            lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            lOsc.connect(lGain);
+            lGain.connect(audioCtx.destination);
+            lOsc.start(now);
+            lOsc.stop(now + 0.16);
+          }
+          bgmStep++;
+        } catch (e) {}
+      }, 210);
+    }
+
+    function stopBGM() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    document.getElementById("musicToggleBtn").addEventListener("click", function() {
+      musicEnabled = !musicEnabled;
+      this.textContent = musicEnabled ? "🔊" : "🔇";
+      if (musicEnabled) {
+        startBGM();
+      } else {
+        stopBGM();
+      }
+    });
+
+    // =========================================================================
+    // تخصيص الشخصية
+    // =========================================================================
     function bindCustomizer(containerId, key) {
       const container = document.getElementById(containerId);
       container.addEventListener("click", function(e) {
@@ -839,9 +1034,13 @@
     bindCustomizer("shirtOptions", "shirt");
     updateAllAvatars("neutral");
 
+    // =========================================================================
+    // لوحة الصدارة الجماعية (Firebase REST API + Fallback محلي)
+    // =========================================================================
     let currentIdx = 0;
     let score = 0;
     let playerName = "";
+    let currentShuffledOptions = [];
 
     const setupScreen = document.getElementById("setupScreen");
     const quizScreen = document.getElementById("quizScreen");
@@ -854,21 +1053,49 @@
       screen.classList.add("active");
     }
 
-    function getLocalScores() {
-      try {
-        return JSON.parse(localStorage.getItem("cyber_scores_fallback") || "[]");
-      } catch (e) {
-        return [];
-      }
+    function getCleanDbUrl() {
+      return FIREBASE_DB_URL ? FIREBASE_DB_URL.replace(/\/+$/, "") : "";
     }
 
-    function saveLocalScore(name, pts) {
+    async function saveScore(name, pts) {
+      const dbUrl = getCleanDbUrl();
+      if (dbUrl) {
+        try {
+          await fetch(dbUrl + "/scores.json", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: name, score: pts, ts: Date.now() })
+          });
+          await loadLeaderboard();
+          return;
+        } catch (e) {}
+      }
+      // Fallback محلي في حال عدم إضافة رابط Firebase
       try {
-        const list = getLocalScores();
+        const list = JSON.parse(localStorage.getItem("cyber_scores_fallback") || "[]");
         list.push({ name: name, score: pts, ts: Date.now() });
         localStorage.setItem("cyber_scores_fallback", JSON.stringify(list));
         renderLeaderboard(list);
       } catch (e) {}
+    }
+
+    async function loadLeaderboard() {
+      const dbUrl = getCleanDbUrl();
+      if (dbUrl) {
+        try {
+          const res = await fetch(dbUrl + "/scores.json");
+          const data = await res.json();
+          const arr = data ? Object.values(data) : [];
+          renderLeaderboard(arr);
+          return;
+        } catch (e) {}
+      }
+      try {
+        const local = JSON.parse(localStorage.getItem("cyber_scores_fallback") || "[]");
+        renderLeaderboard(local);
+      } catch (e) {
+        renderLeaderboard([]);
+      }
     }
 
     function renderLeaderboard(entries) {
@@ -878,18 +1105,41 @@
         listEl.innerHTML = '<div style="text-align:center; color:#9ad1d4; font-size:0.88rem;">لا توجد نتائج مسجلة بعد</div>';
         return;
       }
-      const top3 = entries.slice().sort(function(a, b) { return b.score - a.score; }).slice(0, 3);
+      const sorted = entries.slice().sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return (a.ts || 0) - (b.ts || 0);
+      });
       const medals = ["🥇", "🥈", "🥉"];
-      listEl.innerHTML = top3.map(function(entry, i) {
-        return '<div class="leader-item"><span>' + medals[i] + ' <strong>' + entry.name + '</strong></span><span style="color:#f4d58d; font-weight:800;">' + entry.score + ' / ' + maxPts + '</span></div>';
+      listEl.innerHTML = sorted.map(function(entry, i) {
+        const rank = i < 3 ? medals[i] : ("#" + (i + 1));
+        const isMe = entry.name === playerName ? " me" : "";
+        return '<div class="leader-item' + isMe + '"><span>' + rank + ' <strong>' + entry.name + '</strong></span><span style="color:#f4d58d; font-weight:800;">' + entry.score + ' / ' + maxPts + '</span></div>';
       }).join("");
     }
 
-    renderLeaderboard(getLocalScores());
+    document.getElementById("refreshBoardBtn").addEventListener("click", function() {
+      playTone("click");
+      loadLeaderboard();
+    });
+
+    // =========================================================================
+    // منطق الأسئلة مع خلط عشوائي للخيارات في كل سؤال
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
 
     document.getElementById("startBtn").addEventListener("click", function() {
       unlockAudio();
       playTone("click");
+      startBGM();
       const rawName = document.getElementById("playerName").value.trim();
       playerName = rawName || "متحدّي الوعي";
       currentIdx = 0;
@@ -905,6 +1155,7 @@
       const item = questions[currentIdx];
       document.getElementById("questionCounter").textContent = "السؤال " + (currentIdx + 1) + " من " + questions.length;
       document.getElementById("progressFill").style.width = (((currentIdx + 1) / questions.length) * 100) + "%";
+      document.getElementById("qBadge").textContent = item.type;
       document.getElementById("questionText").textContent = item.q;
 
       const choicesContainer = document.getElementById("choicesContainer");
@@ -916,12 +1167,18 @@
       nextBtn.style.display = "none";
       updateAllAvatars("neutral");
 
+      // خلط الخيارات عشوائياً في كل مرة
+      const indexedOptions = item.options.map(function(text, idx) {
+        return { text: text, isCorrect: idx === item.correct };
+      });
+      currentShuffledOptions = shuffleArray(indexedOptions);
+
       const letters = ["أ", "ب", "ج", "د"];
-      item.options.forEach(function(optText, idx) {
+      currentShuffledOptions.forEach(function(opt, idx) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice-btn";
-        btn.textContent = letters[idx] + ") " + optText;
+        btn.textContent = letters[idx] + ") " + opt.text;
         btn.addEventListener("click", function() {
           handleAnswer(idx, btn);
         });
@@ -935,7 +1192,9 @@
       allBtns.forEach(function(b) { b.disabled = true; });
 
       const feedbackBox = document.getElementById("feedbackBox");
-      if (selectedIdx === item.correct) {
+      const chosen = currentShuffledOptions[selectedIdx];
+
+      if (chosen.isCorrect) {
         clickedBtn.classList.add("correct");
         score += 10;
         document.getElementById("liveScore").textContent = score;
@@ -944,7 +1203,9 @@
         feedbackBox.innerHTML = "<strong>إجابة صحيحة!</strong> " + item.explanation;
       } else {
         clickedBtn.classList.add("wrong");
-        allBtns[item.correct].classList.add("correct");
+        currentShuffledOptions.forEach(function(opt, idx) {
+          if (opt.isCorrect) allBtns[idx].classList.add("correct");
+        });
         playTone("wrong");
         updateAllAvatars("sad");
         feedbackBox.innerHTML = "<strong>انتبه للفخ!</strong> " + item.explanation;
@@ -983,7 +1244,7 @@
         document.getElementById("resultAdvice").textContent = "انتبه! الروابط المختصرة وطلب رمز التحقق فخاخ شائعة، تذكّر دائماً: كلمة المرور قفلك.";
       }
 
-      saveLocalScore(playerName, score);
+      saveScore(playerName, score);
     }
 
     document.getElementById("replayBtn").addEventListener("click", function() {
@@ -991,6 +1252,9 @@
       showScreen(setupScreen);
     });
 
+    // =========================================================================
+    // وضع الأدمن وشاشة الاختراق الواقعية
+    // =========================================================================
     const adminPanel = document.getElementById("adminPanel");
     const params = new URLSearchParams(window.location.search);
     if (params.get("admin") === "1" || params.get("mode") === "admin" || params.has("admin")) {
@@ -1009,20 +1273,96 @@
       }
     });
 
-    document.getElementById("triggerBreachBtn").addEventListener("click", function() {
-      playTone("wrong");
-      document.getElementById("breachOverlay").classList.add("active");
+    const hackLines = [
+      "[+] Connecting to host: omarabuassi.github.io...",
+      "[+] Bypassing SSL/TLS handshake... OK",
+      "[!] Vulnerability found: SESSION_HIJACK_2026",
+      "[+] Escalating privileges to ROOT... GRANTED",
+      "[+] Dumping /database/players_scores.json...",
+      "[+] Extracting active user tokens... 100%",
+      "[!] Overwriting leaderboard records...",
+      "[!] Locking interface... SYSTEM COMPROMISED."
+    ];
+
+    let hackLogTimer = null;
+    function launchBreachScreen() {
+      stopBGM();
+      playTone("alarm");
+      const overlay = document.getElementById("breachOverlay");
+      const logEl = document.getElementById("terminalLog");
+      overlay.classList.add("active");
+      logEl.innerHTML = "";
+      let i = 0;
+      clearInterval(hackLogTimer);
+      hackLogTimer = setInterval(function() {
+        if (i < hackLines.length) {
+          logEl.innerHTML += hackLines[i] + "<br>";
+          logEl.scrollTop = logEl.scrollHeight;
+          i++;
+        } else {
+          clearInterval(hackLogTimer);
+        }
+      }, 260);
+    }
+
+    document.getElementById("triggerBreachBtn").addEventListener("click", async function() {
+      const dbUrl = getCleanDbUrl();
+      if (dbUrl) {
+        try {
+          await fetch(dbUrl + "/breach.json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(true)
+          });
+        } catch (e) {}
+      }
+      launchBreachScreen();
     });
 
-    document.getElementById("closeBreachBtn").addEventListener("click", function() {
+    document.getElementById("closeBreachBtn").addEventListener("click", async function() {
       document.getElementById("breachOverlay").classList.remove("active");
+      const dbUrl = getCleanDbUrl();
+      if (dbUrl) {
+        try {
+          await fetch(dbUrl + "/breach.json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(false)
+          });
+        } catch (e) {}
+      }
     });
 
-    document.getElementById("resetBoardBtn").addEventListener("click", function() {
+    document.getElementById("resetBoardBtn").addEventListener("click", async function() {
+      const dbUrl = getCleanDbUrl();
+      if (dbUrl) {
+        try {
+          await fetch(dbUrl + "/scores.json", { method: "DELETE" });
+          await fetch(dbUrl + "/breach.json", { method: "PUT", body: JSON.stringify(false) });
+        } catch (e) {}
+      }
       try { localStorage.removeItem("cyber_scores_fallback"); } catch (e) {}
       renderLeaderboard([]);
       playTone("click");
     });
+
+    // مزامنة تلقائية للوحة الصدارة وحالة الاختراق كل 3 ثوانٍ عند ربط Firebase
+    if (getCleanDbUrl()) {
+      setInterval(async function() {
+        try {
+          const res = await fetch(getCleanDbUrl() + "/breach.json");
+          const isBreached = await res.json();
+          const overlay = document.getElementById("breachOverlay");
+          if (isBreached === true && !overlay.classList.contains("active")) {
+            launchBreachScreen();
+          } else if (isBreached === false && overlay.classList.contains("active")) {
+            overlay.classList.remove("active");
+          }
+        } catch (e) {}
+      }, 3000);
+    }
+
+    loadLeaderboard();
   </script>
 </body>
 </html>
