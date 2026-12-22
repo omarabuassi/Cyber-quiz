@@ -676,31 +676,9 @@
   <script>
     // =========================================================================
     // رابط قاعدة بيانات Firebase Realtime Database لإظهار كل اللاعبين مباشرة
-    // ضع رابط مشروعك بين علامتي التنصيص (مثال: "https://my-quiz-default-rtdb.firebaseio.com")
+    // ملاحظة: إذا كان السيرفر في أوروبا استبدله بالرابط الموجود في تبويب Data بالضبط
     // =========================================================================
-    const FIREBASE_DB_URL = "<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDV7Sey_3cTE_jLN5xf8Faw7YUO_ZYYiW0",
-    authDomain: "cyber-quiz-8244f.firebaseapp.com",
-    projectId: "cyber-quiz-8244f",
-    storageBucket: "cyber-quiz-8244f.firebasestorage.app",
-    messagingSenderId: "871677375117",
-    appId: "1:871677375117:web:55bf6016cb348c0ad5a8c4",
-    measurementId: "G-CL0T2QHVD8"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>";
+    const FIREBASE_DB_URL = "https://cyber-quiz-8244f-default-rtdb.firebaseio.com";
 
     // =========================================================================
     // 15 سؤالاً قصيراً ومتنوع الأنماط (مواقف، كشف روابط، صح/خطأ، إحصائيات)
@@ -833,7 +811,6 @@
         + '<path d="M58 99 Q70 110 82 99 Z" fill="' + skin + '" />'
         + '<path d="M56 99 Q70 112 84 99" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.4" stroke-linecap="round" />';
 
-      // شعر البنت: كثيف جداً وكيرلي (متموّج بحلقات ناعمة حول الرأس والكتفين)
       const femaleHairBack = gender === "female"
         ? '<g fill="' + hair + '">'
           + '<circle cx="34" cy="48" r="15" />'
@@ -863,7 +840,6 @@
           + '</g>'
         : "";
 
-      // شعر الولد
       const maleHairBack = gender === "male"
         ? '<path d="M36 58 C34 30, 50 20, 70 20 C90 20, 106 30, 104 58 L102 74 C98 76, 94 74, 94 64 L46 64 C46 74, 42 76, 38 74 Z" fill="' + hair + '" />'
         : "";
@@ -972,7 +948,6 @@
       } catch (e) {}
     }
 
-    // لحن سايبر حماسي خفيف في الخلفية
     const bgmBass = [110, 110, 146.83, 110, 164.81, 146.83, 130.81, 98];
     const bgmLead = [440, 0, 523.25, 587.33, 659.25, 0, 587.33, 523.25];
 
@@ -1076,23 +1051,34 @@
     }
 
     function getCleanDbUrl() {
-      return FIREBASE_DB_URL ? FIREBASE_DB_URL.replace(/\/+$/, "") : "";
+      return FIREBASE_DB_URL ? FIREBASE_DB_URL.trim().replace(/\/+$/, "") : "";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     async function saveScore(name, pts) {
       const dbUrl = getCleanDbUrl();
       if (dbUrl) {
         try {
-          await fetch(dbUrl + "/scores.json", {
+          const res = await fetch(dbUrl + "/scores.json", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: name, score: pts, ts: Date.now() })
           });
-          await loadLeaderboard();
-          return;
+          if (res.ok) {
+            await loadLeaderboard();
+            return;
+          }
         } catch (e) {}
       }
-      // Fallback محلي في حال عدم إضافة رابط Firebase
+      // Fallback محلي في حال عدم توفر اتصال Firebase
       try {
         const list = JSON.parse(localStorage.getItem("cyber_scores_fallback") || "[]");
         list.push({ name: name, score: pts, ts: Date.now() });
@@ -1106,10 +1092,12 @@
       if (dbUrl) {
         try {
           const res = await fetch(dbUrl + "/scores.json");
-          const data = await res.json();
-          const arr = data ? Object.values(data) : [];
-          renderLeaderboard(arr);
-          return;
+          if (res.ok) {
+            const data = await res.json();
+            const arr = data ? Object.values(data) : [];
+            renderLeaderboard(arr);
+            return;
+          }
         } catch (e) {}
       }
       try {
@@ -1135,7 +1123,7 @@
       listEl.innerHTML = sorted.map(function(entry, i) {
         const rank = i < 3 ? medals[i] : ("#" + (i + 1));
         const isMe = entry.name === playerName ? " me" : "";
-        return '<div class="leader-item' + isMe + '"><span>' + rank + ' <strong>' + entry.name + '</strong></span><span style="color:#f4d58d; font-weight:800;">' + entry.score + ' / ' + maxPts + '</span></div>';
+        return '<div class="leader-item' + isMe + '"><span>' + rank + ' <strong>' + escapeHtml(entry.name) + '</strong></span><span style="color:#f4d58d; font-weight:800;">' + Number(entry.score) + ' / ' + maxPts + '</span></div>';
       }).join("");
     }
 
@@ -1189,7 +1177,6 @@
       nextBtn.style.display = "none";
       updateAllAvatars("neutral");
 
-      // خلط الخيارات عشوائياً في كل مرة
       const indexedOptions = item.options.map(function(text, idx) {
         return { text: text, isCorrect: idx === item.correct };
       });
@@ -1327,6 +1314,11 @@
       }, 260);
     }
 
+    function hideBreachScreen() {
+      clearInterval(hackLogTimer);
+      document.getElementById("breachOverlay").classList.remove("active");
+    }
+
     document.getElementById("triggerBreachBtn").addEventListener("click", async function() {
       const dbUrl = getCleanDbUrl();
       if (dbUrl) {
@@ -1342,7 +1334,7 @@
     });
 
     document.getElementById("closeBreachBtn").addEventListener("click", async function() {
-      document.getElementById("breachOverlay").classList.remove("active");
+      hideBreachScreen();
       const dbUrl = getCleanDbUrl();
       if (dbUrl) {
         try {
@@ -1360,7 +1352,11 @@
       if (dbUrl) {
         try {
           await fetch(dbUrl + "/scores.json", { method: "DELETE" });
-          await fetch(dbUrl + "/breach.json", { method: "PUT", body: JSON.stringify(false) });
+          await fetch(dbUrl + "/breach.json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(false)
+          });
         } catch (e) {}
       }
       try { localStorage.removeItem("cyber_scores_fallback"); } catch (e) {}
@@ -1373,12 +1369,17 @@
       setInterval(async function() {
         try {
           const res = await fetch(getCleanDbUrl() + "/breach.json");
-          const isBreached = await res.json();
-          const overlay = document.getElementById("breachOverlay");
-          if (isBreached === true && !overlay.classList.contains("active")) {
-            launchBreachScreen();
-          } else if (isBreached === false && overlay.classList.contains("active")) {
-            overlay.classList.remove("active");
+          if (res.ok) {
+            const isBreached = await res.json();
+            const overlay = document.getElementById("breachOverlay");
+            if (isBreached === true && !overlay.classList.contains("active")) {
+              launchBreachScreen();
+            } else if (isBreached === false && overlay.classList.contains("active")) {
+              hideBreachScreen();
+            }
+          }
+          if (resultScreen.classList.contains("active")) {
+            loadLeaderboard();
           }
         } catch (e) {}
       }, 3000);
