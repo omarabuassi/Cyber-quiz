@@ -678,7 +678,29 @@
     // رابط قاعدة بيانات Firebase Realtime Database لإظهار كل اللاعبين مباشرة
     // ضع رابط مشروعك بين علامتي التنصيص (مثال: "https://my-quiz-default-rtdb.firebaseio.com")
     // =========================================================================
-    const FIREBASE_DB_URL = "https://jsonbin.io/b/6b2a68ab27a63f3294d3a931";
+    const FIREBASE_DB_URL = "<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDV7Sey_3cTE_jLN5xf8Faw7YUO_ZYYiW0",
+    authDomain: "cyber-quiz-8244f.firebaseapp.com",
+    projectId: "cyber-quiz-8244f",
+    storageBucket: "cyber-quiz-8244f.firebasestorage.app",
+    messagingSenderId: "871677375117",
+    appId: "1:871677375117:web:55bf6016cb348c0ad5a8c4",
+    measurementId: "G-CL0T2QHVD8"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>";
 
     // =========================================================================
     // 15 سؤالاً قصيراً ومتنوع الأنماط (مواقف، كشف روابط، صح/خطأ، إحصائيات)
